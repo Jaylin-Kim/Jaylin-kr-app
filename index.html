@@ -3603,6 +3603,8 @@
     if (state.student) {
       setGreetingName(state.student);
       if ($("studentName") && !$("studentName").value.trim()) $("studentName").value = state.student;
+    } else {
+      setGreetingName("");
     }
 
     bindEvents();
