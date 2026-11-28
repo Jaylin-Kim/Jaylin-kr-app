@@ -1,2 +1,8 @@
-# Jaylin-kr-app
-Korean practice
+# 제일린쌤 · Office Korean, K-Drama Style
+
+외국인 학습자를 위한 한국어 학습 웹앱 프로토타입입니다.
+
+- 학생: 플래시카드, 발음 듣기, 내 목소리 녹음·비교, 쓰기 숙제 제출 (녹음은 브라우저 안에서만 처리)
+- 선생님: 제출물 모아 보기 (테스트 PIN 1234)
+
+GitHub Pages로 https 주소에서 바로 열립니다. `index.html` 한 파일로 동작합니다.
