@@ -3588,11 +3588,12 @@
     setApiUrl(params.api || storeGet(STORE_KEYS.api, ""), false);
     if (params.api) storeSet(STORE_KEYS.api, API.url);
 
-    // The student identity comes from the link (?student=mina) or from a student
-    // deck picked earlier — never from an unnamed device, so a teacher who opened
-    // a student link once does not stay inside that student's deck.
+    // The student identity comes from the link (?student=mina). A student deck kept
+    // from an earlier session is not restored on its own, so a teacher who once
+    // opened a student link comes back to the general deck.
     state.student = String(params.student || "").toLowerCase().trim();
     var storedDeck = String(storeGet(STORE_KEYS.deck, "") || "").toLowerCase().trim();
+    if (storedDeck.indexOf("student:") === 0) storedDeck = "";
     state.deck = String(params.deck || storedDeck || "all").toLowerCase().trim();
     if (state.student) {
       state.deck = "student:" + state.student;
