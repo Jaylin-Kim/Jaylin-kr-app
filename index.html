@@ -992,7 +992,7 @@
                 <label class="label" for="cmCat">카테고리 · 레벨</label>
                 <select class="select" id="cmCat">
                   <option value="basic">Basic · 기초</option>
-                  <option value="office">Office · 오피스</option>
+                  <option value="office" selected>Office · 오피스</option>
                   <option value="drama">K-Drama · 드라마</option>
                 </select>
               </div>
@@ -1220,7 +1220,6 @@
     cards: "jeilin_cards_v2",
     api: "jeilin_api_url_v1",
     deck: "jeilin_deck_v1",
-    student: "jeilin_student_v1",
     seen: "jeilin_seen_feedback_v1"
   };
   var TEACHER_PIN = "1234";
@@ -1477,7 +1476,6 @@
     state.deck = value || "all";
     if (state.deck.indexOf("student:") === 0) {
       state.student = state.deck.slice(8);
-      storeSet(STORE_KEYS.student, state.student);
       var input = $("studentName");
       if (input && !input.value.trim()) input.value = state.student;
       setGreetingName(state.student);
@@ -1488,6 +1486,7 @@
     buildExpressionOptions();
     renderCard();
     renderStudentSubs();
+    renderSyncState();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1825,7 +1824,10 @@
       var visible = deckList().length;
       var where = API.status === "on" ? "구글 시트 연결됨" : "이 기기에 저장 중";
       var who = state.deck.indexOf("student:") === 0 ? state.deck.slice(8) : state.student;
-      note.innerHTML = visible + "개 단어 · " + where + (who ? " · <b>" + esc(who) + "</b> 맞춤 단어장" : "");
+      var deckLabel = state.deck.indexOf("student:") === 0
+        ? "맞춤 단어장"
+        : state.deck === "all" ? "All" : (CAT_LABEL[state.deck] || state.deck);
+      note.innerHTML = deckLabel + " · " + visible + "개 단어 · " + where + (who ? " · <b>" + esc(who) + "</b>" : "");
     }
     var foot = $("footNote");
     if (foot) {
@@ -1979,6 +1981,9 @@
     if (!list) return;
     list.innerHTML = "";
     if ($("cardCountInline")) $("cardCountInline").textContent = CARDS.length + "개";
+    if (state.teacherTab === "cards" && $("teacherSummary")) {
+      $("teacherSummary").textContent = "카드 " + CARDS.length + "개 · 학생별·레벨별로 배정할 수 있어요";
+    }
 
     if (!CARDS.length) {
       var empty = document.createElement("div");
@@ -3583,13 +3588,16 @@
     setApiUrl(params.api || storeGet(STORE_KEYS.api, ""), false);
     if (params.api) storeSet(STORE_KEYS.api, API.url);
 
-    var storedStudent = storeGet(STORE_KEYS.student, "");
-    state.student = String(params.student || storedStudent || "").toLowerCase().trim();
-    var storedDeck = storeGet(STORE_KEYS.deck, "");
+    // The student identity comes from the link (?student=mina) or from a student
+    // deck picked earlier — never from an unnamed device, so a teacher who opened
+    // a student link once does not stay inside that student's deck.
+    state.student = String(params.student || "").toLowerCase().trim();
+    var storedDeck = String(storeGet(STORE_KEYS.deck, "") || "").toLowerCase().trim();
     state.deck = String(params.deck || storedDeck || "all").toLowerCase().trim();
-    if (params.student) {
+    if (state.student) {
       state.deck = "student:" + state.student;
-      storeSet(STORE_KEYS.student, state.student);
+    } else if (state.deck.indexOf("student:") === 0) {
+      state.student = state.deck.slice(8);
     }
     if (state.student) {
       setGreetingName(state.student);
