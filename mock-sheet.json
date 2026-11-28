@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "version": "mock-test",
+  "cards": [
+    {
+      "id": "m1",
+      "ko": "야근하다",
+      "rom": "ya-geun-ha-da",
+      "cat": "office",
+      "catLabel": "Office",
+      "meaning": "To work overtime.",
+      "example": "오늘은 야근했어요.",
+      "exampleEn": "I worked overtime today.",
+      "tip": "Casual, between coworkers.",
+      "prompt": "Talk about a day you worked late.",
+      "assign": "all"
+    },
+    {
+      "id": "m2",
+      "ko": "눈치 없다",
+      "rom": "nun-chi eop-da",
+      "cat": "drama",
+      "catLabel": "K-Drama",
+      "meaning": "To be oblivious to the mood.",
+      "example": "회의에서 눈치 없이 말했어요.",
+      "exampleEn": "I said it without reading the room.",
+      "tip": "Opposite of 눈치 빠르다.",
+      "prompt": "Describe a moment you misread the mood.",
+      "assign": "mina"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "s_mina_1",
+      "student": "mina",
+      "cardId": "m2",
+      "exprKo": "눈치 없다",
+      "text": "어제 회의에서 눈치 없이 말했어요.",
+      "createdAt": 1764300000000,
+      "feedback": "좋아요! ‘눈치 없이’를 정확히 썼어요. ‘눈치 없게’도 자연스럽습니다.",
+      "feedbackAt": 1764310000000,
+      "status": "done"
+    }
+  ]
+}

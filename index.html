@@ -189,6 +189,7 @@
   }
   .badge.office{background:var(--clay-soft);color:var(--clay-deep)}
   .badge.drama{background:#EDE3D6;color:#5A4234}
+  .badge.basic{background:#EDE7D8;color:#6B5A3E}
   .badge .bdot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.75}
   .card-index{
     font-family:var(--font-display);font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#B5A496;
@@ -604,6 +605,107 @@
   }
   .ios-hint{margin-top:14px;text-align:center;font-size:11.5px;color:#A5948A;line-height:1.5}
 
+  /* ---------- my feedback ---------- */
+  .my-feedback{
+    margin:0 0 16px;padding:16px 18px;border-radius:18px;
+    background:#F2F6EF;border:1px solid #DDE7D7;box-shadow:var(--shadow-sm);
+  }
+  .my-feedback.is-new{background:#EAF2E4;border-color:#C9DCBE}
+  .mf-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+  .mf-label{font-family:var(--font-display);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5C7A5A}
+  .mf-when{font-size:11px;color:#7E8E77;font-weight:600}
+  .mf-quote{margin-top:8px;font-size:14px;line-height:1.72;color:#3F4E39;white-space:pre-wrap;word-break:keep-all}
+  .mf-phrase{margin-top:8px;font-size:11.5px;color:#6B7A64}
+  .new-dot{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#5C7A5A;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.06em;vertical-align:3px}
+  .refresh-mine{margin:0 0 14px}
+
+  /* ---------- deck picker ---------- */
+  .deckbar{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+    margin:0 2px 20px;padding:12px 14px;border-radius:18px;
+    background:rgba(255,253,249,.8);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  }
+  .deckbar-title{
+    display:inline-flex;align-items:center;gap:7px;flex:none;
+    font-size:12px;font-weight:800;letter-spacing:.02em;color:#6C5849;
+  }
+  .deckbar-title small{
+    font-family:var(--font-display);font-size:9.5px;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:#A5948A;
+  }
+  .deck-select{flex:1 1 210px;min-width:0;padding:10px 38px 10px 14px;font-size:15px;font-weight:700;background:#FDF9F3}
+  .deckbar-note{width:100%;margin:0;font-size:11.5px;color:#A5948A;line-height:1.55;word-break:keep-all}
+  .deckbar-note b{color:#8C7A6D;font-weight:800}
+
+  /* ---------- teacher tabs / panes ---------- */
+  .teacher-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 2px 20px}
+  .ttab{
+    display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;
+    border:1px solid var(--line-strong);background:var(--card);border-radius:14px;
+    padding:9px 15px;min-height:48px;font-weight:800;font-size:13.5px;color:var(--muted);
+    transition:background .2s,color .2s,border-color .2s,box-shadow .2s;
+  }
+  .ttab small{font-family:var(--font-display);font-size:9.5px;font-weight:800;letter-spacing:.08em;opacity:.6}
+  .ttab:hover{color:var(--ink);background:#FBF3E8}
+  .ttab[aria-selected="true"]{background:var(--ink);color:#FDF6EC;border-color:var(--ink);box-shadow:0 10px 20px -16px rgba(45,34,30,.9)}
+  .ttab[aria-selected="true"] small{opacity:.72}
+
+  /* ---------- card manager ---------- */
+  .cm-row{display:grid;gap:0 14px}
+  @media (min-width:540px){ .cm-row{grid-template-columns:1fr 1fr} }
+  .cm-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .cm-actions .btn-primary{flex:1 1 190px;width:auto}
+  .cm-list{display:grid;gap:11px}
+  .cm-item{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 15px;box-shadow:var(--shadow-sm);
+  }
+  .cm-item.editing{border-color:var(--clay);box-shadow:0 0 0 3px rgba(194,109,74,.14)}
+  .cm-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .cm-ko{font-size:16px;font-weight:900;letter-spacing:-.025em}
+  .cm-rom{font-family:var(--font-display);font-size:11.5px;color:var(--muted);margin-top:2px}
+  .cm-mean{margin-top:7px;font-size:13px;line-height:1.62;color:#3A2D25;word-break:keep-all}
+  .cm-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{
+    display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+    background:#F3E8DA;color:#6E5847;font-size:11px;font-weight:700;letter-spacing:0;
+  }
+  .tag.owner{background:var(--clay-soft);color:var(--clay-deep)}
+  .tag.audio{background:var(--ok-soft);color:#4E6A46}
+  .cm-item-actions{display:flex;gap:6px;flex:none}
+  .mini-btn{
+    border:1px solid var(--line-strong);background:transparent;color:var(--muted);
+    border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:700;min-height:40px;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .mini-btn:hover{background:#FBF3E8;color:var(--ink)}
+  .mini-btn.danger{color:#9B3A25;border-color:#E7C7BC}
+  .mini-btn.danger:hover{background:#FBEDE7}
+
+  /* ---------- google sheets ---------- */
+  .status-pill{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+    font-size:11px;font-weight:800;background:#EFE7DC;color:#7C6A5E;
+  }
+  .status-pill.ok{background:var(--ok-soft);color:#4E6A46}
+  .status-pill.warn{background:#FBE9E2;color:#A8402A}
+  .sync-line{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.65;word-break:keep-all}
+  .sync-line b{color:var(--ink);font-weight:800}
+  .subhead{margin:0 0 4px;font-size:14.5px;font-weight:900;letter-spacing:-.02em}
+  .subhead:not(:first-child){margin-top:26px}
+  .copy-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .copy-row .input{flex:1 1 220px;font-size:13px}
+  .copy-row .btn-ghost{flex:none}
+  .steps{margin:10px 0 0;padding-left:20px;font-size:12.5px;line-height:1.9;color:#5F4D40;word-break:keep-all}
+  .steps li{padding-left:2px}
+  .steps b{color:var(--ink);font-weight:800}
+  .steps code{font-family:var(--font-display);font-size:11.5px;background:#EADCC9;padding:1px 5px;border-radius:5px}
+  .empty-flash{
+    padding:46px 22px;text-align:center;border:1px dashed var(--line-strong);border-radius:24px;
+    background:rgba(255,253,249,.6);color:var(--muted);font-size:13.5px;line-height:1.75;
+  }
+  .empty-flash .emoji{display:block;font-size:24px;margin-bottom:10px;opacity:.85}
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   }
@@ -634,7 +736,13 @@
   <section class="view" id="studentView" aria-label="학생 모드">
     <div class="greeting">
       <strong>Welcome back<span id="greetName"></span>! 👋</strong>
-      <span>6 phrases today · about 5 minutes</span>
+      <span id="deckSummary">6 phrases today · about 5 minutes</span>
+    </div>
+
+    <div class="deckbar">
+      <span class="deckbar-title">📚 단어장 <small>Deck</small></span>
+      <select class="select deck-select" id="deckSelect" aria-label="단어장 선택 · Choose your deck"></select>
+      <p class="deckbar-note" id="deckNote">선생님이 배정한 단어만 보여요</p>
     </div>
 
     <nav class="tabs" role="tablist" aria-label="학생 메뉴">
@@ -648,7 +756,7 @@
 
     <!-- flashcards -->
     <div id="flashPanel" role="tabpanel" aria-labelledby="tabFlash">
-      <div class="flash-stage">
+      <div class="flash-stage" id="flashStage">
         <div class="flash-card" id="flashCard" tabindex="0" role="button" aria-label="Tap the card to see the meaning" aria-pressed="false">
           <div class="flash-inner">
             <div class="face front" id="cardFront">
@@ -671,7 +779,7 @@
                 <span class="back-ko" id="backKo">수고하셨습니다</span>
               </div>
               <p class="meaning" id="backMeaning"></p>
-              <div class="example-box">
+              <div class="example-box" id="exampleBox">
                 <span class="ex-label">Example</span>
                 <p class="ex-ko" id="backExample"></p>
                 <p class="ex-en" id="backExampleEn"></p>
@@ -715,6 +823,12 @@
         </div>
         <p class="ios-hint">🔈 On iPhone, turn off Silent mode to hear the audio.</p>
       </div>
+
+      <div class="empty-flash" id="flashEmpty" hidden>
+        <span class="emoji">📭</span>
+        <span id="flashEmptyText">This deck has no cards yet.</span><br />
+        <span lang="en">선생님이 단어를 추가하면 여기에 바로 나타나요.</span>
+      </div>
     </div>
 
     <!-- writing -->
@@ -756,10 +870,19 @@
         </div>
 
         <div>
+          <div class="my-feedback" id="myFeedback" hidden>
+            <div class="mf-top">
+              <span class="mf-label" id="mfLabel">선생님 피드백 · Teacher feedback</span>
+              <span class="mf-when" id="mfWhen"></span>
+            </div>
+            <p class="mf-quote" id="mfQuote"></p>
+            <p class="mf-phrase" id="mfPhrase"></p>
+          </div>
           <div class="list-head">
             <h3>My Submissions &amp; Feedback</h3>
             <span id="studentSubCount"></span>
           </div>
+          <button type="button" class="btn-ghost btn-small refresh-mine" id="refreshMine">↻ 피드백 새로 확인 · Refresh feedback</button>
           <div class="sub-list" id="studentSubs"></div>
         </div>
       </div>
@@ -787,7 +910,7 @@
     <div id="teacherPanel" hidden>
       <div class="teacher-head">
         <div>
-          <h2>학생 제출 현황 · Submissions</h2>
+          <h2 id="teacherTitle">학생 제출 현황 · Submissions</h2>
           <p id="teacherSummary">2 submissions · 1 to review</p>
         </div>
         <div class="teacher-actions">
@@ -796,6 +919,19 @@
         </div>
       </div>
 
+      <nav class="teacher-tabs" role="tablist" aria-label="선생님 메뉴">
+        <button type="button" class="ttab" role="tab" aria-selected="true" data-pane="subs">
+          제출 현황 <small>Submissions</small>
+        </button>
+        <button type="button" class="ttab" role="tab" aria-selected="false" data-pane="cards">
+          단어 관리 <small>Manage Cards</small>
+        </button>
+        <button type="button" class="ttab" role="tab" aria-selected="false" data-pane="sheets">
+          시트 연결 <small>Google Sheets</small>
+        </button>
+      </nav>
+
+      <div class="tpane" id="paneSubs">
       <div class="filters" role="group" aria-label="제출 필터">
         <button type="button" class="filter" data-filter="all" aria-pressed="true">전체 All <span class="n" id="countAll">0</span></button>
         <button type="button" class="filter" data-filter="pending" aria-pressed="false">피드백 대기 To review <span class="n" id="countPending">0</span></button>
@@ -807,15 +943,141 @@
       <div class="note">
         <span class="ico" aria-hidden="true">💡</span>
         <p>
-          <b>프로토타입 안내</b> — 지금 제출물과 피드백은 이 브라우저의
-          <code>localStorage</code>에만 저장돼요. 그래서 같은 브라우저에서는 그대로 남지만,
-          다른 기기나 시크릿 창에서는 보이지 않습니다.
-          실제 학생과 공유하려면 무료 <b>Supabase</b>나 <b>Google Sheets</b>에 연결하면 되고,
-          저장 부분만 바꾸면 나머지 화면은 그대로 쓸 수 있어요.<br />
-          <span lang="en"><b>Prototype note</b> — Submissions and feedback live only in this browser
-          (<code>localStorage</code>). To share with real students, connect free <b>Supabase</b> or
-          <b>Google Sheets</b>: only the save step changes.</span>
+          <b>저장 위치</b> — 시트를 연결하지 않으면 제출물·단어가 이 브라우저(<code>localStorage</code>)에만 저장돼요.
+          <b>시트 연결</b> 탭에서 Apps Script 웹 앱 URL을 한 번만 넣으면 구글 시트에 쌓이면서 학생 화면에도 바로 보입니다.<br />
+          <span lang="en"><b>Where data lives</b> — Without a sheet, everything stays in this browser.
+          Paste an Apps Script web app URL in the <b>Google Sheets</b> tab to share cards, submissions and
+          feedback across devices.</span>
         </p>
+      </div>
+      </div>
+
+      <!-- ---- manage cards ---- -->
+      <div class="tpane" id="paneCards" hidden>
+        <div class="write-grid">
+          <div class="card-surface panel">
+            <h2 class="panel-title" id="cmTitle">새 단어 카드 · New card</h2>
+            <p class="panel-sub">학생 플래시카드에 바로 추가됩니다. 구글 시트를 연결하면 시트 <code>Cards</code> 탭에도 저장돼요.</p>
+
+            <div class="field">
+              <label class="label" for="cmKo">한국어 표현 <span class="opt">Korean</span></label>
+              <input class="input" id="cmKo" type="text" maxlength="40" placeholder="예: 눈치 보다" autocapitalize="off" />
+            </div>
+            <div class="field">
+              <label class="label" for="cmRom">로마자 · 발음 팁 <span class="opt">Romanization</span></label>
+              <input class="input" id="cmRom" type="text" maxlength="60" placeholder="nun-chi bo-da" autocapitalize="off" />
+            </div>
+            <div class="field">
+              <label class="label" for="cmMeaning">영어 뜻 <span class="opt">Meaning</span></label>
+              <input class="input" id="cmMeaning" type="text" maxlength="140" placeholder="To read the room" />
+            </div>
+            <div class="field">
+              <label class="label" for="cmExample">예문 (한국어) <span class="opt">Example</span></label>
+              <input class="input" id="cmExample" type="text" maxlength="200" placeholder="팀장님 기분이 안 좋으셔서 다들 눈치를 봤어요." />
+            </div>
+            <div class="field">
+              <label class="label" for="cmExampleEn">예문 영어 해석 <span class="opt">Example in English</span></label>
+              <input class="input" id="cmExampleEn" type="text" maxlength="200" placeholder="Everyone was walking on eggshells…" />
+            </div>
+            <div class="field">
+              <label class="label" for="cmTip">뉘앙스 · 쓰임 팁 <span class="opt">Nuance</span></label>
+              <textarea class="textarea" id="cmTip" maxlength="320" style="min-height:84px" placeholder="언제 어떻게 쓰는지 짧게 적어 주세요."></textarea>
+            </div>
+            <div class="field">
+              <label class="label" for="cmPrompt">쓰기 숙제 질문 <span class="opt">Writing prompt</span></label>
+              <textarea class="textarea" id="cmPrompt" maxlength="200" style="min-height:74px" placeholder="Describe a time you had to read the room at work."></textarea>
+            </div>
+            <div class="cm-row">
+              <div class="field">
+                <label class="label" for="cmCat">카테고리 · 레벨</label>
+                <select class="select" id="cmCat">
+                  <option value="basic">Basic · 기초</option>
+                  <option value="office">Office · 오피스</option>
+                  <option value="drama">K-Drama · 드라마</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="cmAssign">배정 학생 <span class="opt">all = 전체</span></label>
+                <input class="input" id="cmAssign" type="text" maxlength="80" value="all" placeholder="all 또는 mina, alex" autocapitalize="off" />
+                <div class="hint-row"><span>쉼표로 여러 명</span><span>비우면 전체</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="cmAudio">발음 mp3 주소 <span class="opt">선택 Optional</span></label>
+              <input class="input" id="cmAudio" type="text" maxlength="300" placeholder="audio/nunchi.mp3 또는 https://…" autocapitalize="off" />
+              <div class="hint-row"><span>비워두면 기기 음성으로 읽어요</span><span>mp3 없어도 OK</span></div>
+            </div>
+
+            <div class="cm-actions">
+              <button type="button" class="btn-primary" id="cmSave">카드 저장 · Save card</button>
+              <button type="button" class="btn-ghost" id="cmClear">새 카드로</button>
+            </div>
+            <p class="ios-hint" id="cmHint">저장하면 학생 화면과 이 기기에 바로 반영됩니다.</p>
+          </div>
+
+          <div>
+            <div class="list-head">
+              <h3>등록된 단어 <span id="cardCountInline"></span></h3>
+              <span>수정·삭제 가능</span>
+            </div>
+            <div class="cm-list" id="cardList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- google sheets ---- -->
+      <div class="tpane" id="paneSheets" hidden>
+        <div class="card-surface panel">
+          <h2 class="panel-title">Google Sheets 연결 · 내 시트를 무료 DB로</h2>
+          <p class="panel-sub">
+            한 번만 연결하면 단어·제출물·피드백이 구글 시트에 쌓이고, 학생 링크를 연 기기에서도 같은 내용을 봐요.
+            연결하지 않아도 앱은 이 기기에서 그대로 동작합니다.
+          </p>
+
+          <div class="field">
+            <label class="label" for="apiUrl">Apps Script 웹 앱 URL <span class="opt">…/exec</span></label>
+            <input class="input" id="apiUrl" type="url" spellcheck="false" autocapitalize="off" autocomplete="off"
+                   inputmode="url" placeholder="https://script.google.com/macros/s/AKfy…/exec" />
+            <div class="hint-row"><span>웹 앱 배포 때 나온 주소 그대로</span><span class="status-pill" id="apiState">연결 안 됨 · Local only</span></div>
+          </div>
+
+          <div class="cm-actions">
+            <button type="button" class="btn-primary" id="apiSave">Save &amp; Sync</button>
+            <button type="button" class="btn-ghost" id="apiTest">연결 테스트</button>
+            <button type="button" class="btn-ghost" id="apiPull">시트에서 불러오기</button>
+            <button type="button" class="btn-ghost" id="apiPush">전체 올리기</button>
+            <button type="button" class="btn-ghost btn-danger" id="apiDisconnect">연결 해제</button>
+          </div>
+          <p class="sync-line" id="syncLine">아직 동기화하지 않았습니다.</p>
+
+          <h3 class="subhead">학생에게 보낼 링크</h3>
+          <p class="panel-sub">학생 이름(코드)을 넣으면 그 학생의 맞춤 단어장과 피드백만 열리는 링크가 만들어져요.</p>
+          <div class="copy-row">
+            <input class="input" id="linkStudent" type="text" maxlength="40" placeholder="학생 이름/코드 (예: mina)" autocapitalize="off" />
+            <button type="button" class="btn-ghost" id="linkCopy">링크 복사 · Copy link</button>
+          </div>
+          <div class="copy-row">
+            <input class="input" id="linkOut" type="text" readonly />
+          </div>
+
+          <h3 class="subhead">1분 연결 순서</h3>
+          <ol class="steps">
+            <li>새 <b>Google 스프레드시트</b>를 열고 상단 메뉴 <b>확장 프로그램 → Apps Script</b>를 누릅니다.</li>
+            <li>저장소의 <code>google-apps-script.gs</code> 내용을 <b>전체 복사</b>해서 코드 창에 붙여넣고 <b>저장</b>(💾)합니다.</li>
+            <li>오른쪽 위 <b>배포 → 새 배포</b> → 유형 <b>웹 앱</b>, 실행 계정 <b>나</b>, 액세스 <b>모든 사용자</b>로 배포합니다.</li>
+            <li>나온 <b>웹 앱 URL</b>(<code>…/exec</code>)을 복사해 위 칸에 붙여넣고 <b>Save &amp; Sync</b>를 누릅니다.</li>
+            <li>시트에 <b>Cards</b>·<b>Submissions</b> 탭이 자동으로 만들어지고, 위 <b>학생 링크</b>를 복사해 학생에게 보내면 끝입니다.</li>
+          </ol>
+        </div>
+
+        <div class="note">
+          <span class="ico" aria-hidden="true">🔐</span>
+          <p>
+            <b>연결해도 비용은 0원</b> — 구글 계정과 시트만 쓰기 때문입니다.
+            시트는 본인 구글 드라이브에만 있고, 앱은 <code>…/exec</code> 주소로만 읽고 씁니다.
+            코드를 고친 뒤에는 <b>배포 → 배포 관리</b>에서 새 버전으로 다시 배포해야 반영돼요.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -844,7 +1106,9 @@
   "use strict";
 
   /* ---------------- data ---------------- */
-  var EXPRESSIONS = [
+  // Every card ships from here on first run; after that the teacher's own list
+  // (localStorage, and the Google Sheet when connected) is the source of truth.
+  var DEFAULT_CARDS = [
     {
       id: "sugohasyeot",
       audioUrl: "audio/sugohasyeot.mp3",
@@ -922,13 +1186,42 @@
       exampleEn: "We have a team dinner on Friday evening. Please let me know if you can make it.",
       tip: "A dinner organized by the team. To ask if someone is coming, ‘참석 여부 알려 주세요’ sounds more natural than ‘참석 가능하세요?’.",
       prompt: "Ask your team politely whether they can join the team dinner. Include the date."
+    },
+    {
+      id: "jalmukget",
+      ko: "잘 먹겠습니다",
+      rom: "jal meok-get-seum-ni-da",
+      cat: "basic",
+      catLabel: "Basic",
+      meaning: "I'll eat well — said before a meal.",
+      example: "대표님, 잘 먹겠습니다!",
+      exampleEn: "Thank you for the meal, CEO-nim!",
+      tip: "Say it when the food arrives, before you start eating. The usual reply is ‘많이 드세요’ (eat a lot).",
+      prompt: "Write a short message before eating with your team."
+    },
+    {
+      id: "gwaenchanayo",
+      ko: "괜찮아요",
+      rom: "gwaen-chan-a-yo",
+      cat: "basic",
+      catLabel: "Basic",
+      meaning: "It's okay / I'm fine.",
+      example: "늦어도 괜찮아요. 천천히 오세요.",
+      exampleEn: "It's okay if you're late. Take your time.",
+      tip: "Works as ‘I'm fine’, ‘No thanks’ and ‘Don't worry’. Your tone decides: warm for reassurance, flat for a polite no.",
+      prompt: "Write a reassuring reply to a coworker who says they will be late."
     }
   ];
 
   var STORE_KEYS = {
     subs: "jeilin_submissions_v1",
     learned: "jeilin_learned_v1",
-    name: "jeilin_student_name_v1"
+    name: "jeilin_student_name_v1",
+    cards: "jeilin_cards_v2",
+    api: "jeilin_api_url_v1",
+    deck: "jeilin_deck_v1",
+    student: "jeilin_student_v1",
+    seen: "jeilin_seen_feedback_v1"
   };
   var TEACHER_PIN = "1234";
 
@@ -937,8 +1230,11 @@
     flipped: false,
     mode: "student",
     tab: "flash",
+    teacherTab: "subs",
     filter: "all",
     teacherUnlocked: false,
+    deck: "all",
+    student: "",
     submissions: [],
     learned: []
   };
@@ -997,12 +1293,843 @@
     toastTimer = window.setTimeout(function () { el.classList.remove("show"); }, 2400);
   }
 
+  /* ---------------- cards, decks & the sheet-backed list ---------------- */
+  var CAT_LABEL = { basic: "Basic", office: "Office", drama: "K-Drama" };
+  var APP_HOME = "https://jaylin-kim.github.io/Jaylin-kr-app/";
+  var CARDS = [];
+  var editingCardId = "";
+
+  function newCardId() {
+    return "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+  }
+
+  function normAssign(value) {
+    var raw = String(value == null ? "all" : value).toLowerCase().split(/[,;/|\s]+/);
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var name = raw[i].replace(/^@/, "").trim();
+      if (name && out.indexOf(name) === -1) out.push(name);
+    }
+    return out.length ? out.join(",") : "all";
+  }
+
+  function assignList(card) {
+    var raw = card && card.assign ? String(card.assign).toLowerCase() : "all";
+    var parts = raw.split(/[,;/|\s]+/);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var name = parts[i].replace(/^@/, "").trim();
+      if (name && out.indexOf(name) === -1) out.push(name);
+    }
+    return out.length ? out : ["all"];
+  }
+
+  function assignHas(card, who) {
+    var list = assignList(card);
+    if (list.indexOf("all") !== -1) return true;
+    if (!who) return true;
+    return list.indexOf(String(who).toLowerCase()) !== -1;
+  }
+
+  function normalizeCard(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var ko = String(raw.ko == null ? "" : raw.ko).trim();
+    if (!ko) return null;
+    var cat = String(raw.cat == null ? "" : raw.cat).toLowerCase().trim();
+    if (cat !== "basic" && cat !== "office" && cat !== "drama") {
+      if (/기초|basic/.test(cat)) cat = "basic";
+      else if (/드라마|drama/.test(cat)) cat = "drama";
+      else cat = "office";
+    }
+    return {
+      id: String(raw.id == null ? "" : raw.id).trim() || newCardId(),
+      ko: ko,
+      rom: String(raw.rom == null ? "" : raw.rom).trim(),
+      cat: cat,
+      catLabel: CAT_LABEL[cat],
+      meaning: String(raw.meaning == null ? "" : raw.meaning).trim(),
+      example: String(raw.example == null ? "" : raw.example).trim(),
+      exampleEn: String(raw.exampleEn == null ? "" : raw.exampleEn).trim(),
+      tip: String(raw.tip == null ? "" : raw.tip).trim(),
+      prompt: String(raw.prompt == null ? "" : raw.prompt).trim() || "Write a sentence using this phrase.",
+      assign: normAssign(raw.assign),
+      audioUrl: String(raw.audioUrl == null ? "" : raw.audioUrl).trim(),
+      pending: raw.pending === true
+    };
+  }
+
+  function saveCards() { storeSet(STORE_KEYS.cards, CARDS); }
+
+  function loadCards() {
+    var stored = storeGet(STORE_KEYS.cards, null);
+    var source = Array.isArray(stored) ? stored : DEFAULT_CARDS;
+    var out = [];
+    for (var i = 0; i < source.length; i++) {
+      var card = normalizeCard(source[i]);
+      if (card) out.push(card);
+    }
+    CARDS = out;
+    if (!Array.isArray(stored)) saveCards();
+  }
+
+  function upsertCard(raw) {
+    var card = normalizeCard(raw);
+    if (!card) return null;
+    for (var i = 0; i < CARDS.length; i++) {
+      if (CARDS[i].id === card.id) {
+        CARDS[i] = card;
+        saveCards();
+        return card;
+      }
+    }
+    CARDS.push(card);
+    saveCards();
+    return card;
+  }
+
+  function removeCard(id) {
+    var next = [];
+    for (var i = 0; i < CARDS.length; i++) {
+      if (CARDS[i].id !== id) next.push(CARDS[i]);
+    }
+    CARDS = next;
+    saveCards();
+    var learned = [];
+    for (var j = 0; j < state.learned.length; j++) {
+      if (state.learned[j] !== id) learned.push(state.learned[j]);
+    }
+    state.learned = learned;
+    saveLearned();
+  }
+
+  function cardById(id) {
+    for (var i = 0; i < CARDS.length; i++) {
+      if (CARDS[i].id === id) return CARDS[i];
+    }
+    return null;
+  }
+
+  // What the student sees right now: their own assignment plus the chosen deck.
+  function deckList() {
+    var out = [];
+    for (var i = 0; i < CARDS.length; i++) {
+      var card = CARDS[i];
+      if (state.deck.indexOf("student:") === 0) {
+        if (assignHas(card, state.deck.slice(8))) out.push(card);
+        continue;
+      }
+      if (state.student && !assignHas(card, state.student)) continue;
+      if (state.deck === "all" || card.cat === state.deck) out.push(card);
+    }
+    return out;
+  }
+
+  function studentNames() {
+    var names = [];
+    for (var i = 0; i < CARDS.length; i++) {
+      var list = assignList(CARDS[i]);
+      for (var j = 0; j < list.length; j++) {
+        if (list[j] !== "all" && names.indexOf(list[j]) === -1) names.push(list[j]);
+      }
+    }
+    names.sort();
+    return names;
+  }
+
+  function buildDeckOptions() {
+    var select = $("deckSelect");
+    if (!select) return;
+    var want = state.deck;
+    select.innerHTML = "";
+    var base = [
+      ["all", "All · 모든 단어"],
+      ["basic", "Basic · 기초"],
+      ["office", "Office · 오피스"],
+      ["drama", "K-Drama · 드라마"]
+    ];
+    for (var i = 0; i < base.length; i++) {
+      var opt = document.createElement("option");
+      opt.value = base[i][0];
+      opt.textContent = base[i][1];
+      select.appendChild(opt);
+    }
+    var names = studentNames();
+    if (names.length) {
+      var group = document.createElement("optgroup");
+      group.label = "학생별 맞춤 단어장 · Student decks";
+      for (var j = 0; j < names.length; j++) {
+        var studentOpt = document.createElement("option");
+        studentOpt.value = "student:" + names[j];
+        studentOpt.textContent = names[j].charAt(0).toUpperCase() + names[j].slice(1) + " · 맞춤 단어장";
+        group.appendChild(studentOpt);
+      }
+      select.appendChild(group);
+    }
+    var found = false;
+    for (var k = 0; k < select.options.length; k++) {
+      if (select.options[k].value === want) { found = true; break; }
+    }
+    select.value = found ? want : "all";
+    state.deck = select.value;
+  }
+
+  function setDeck(value) {
+    state.deck = value || "all";
+    if (state.deck.indexOf("student:") === 0) {
+      state.student = state.deck.slice(8);
+      storeSet(STORE_KEYS.student, state.student);
+      var input = $("studentName");
+      if (input && !input.value.trim()) input.value = state.student;
+      setGreetingName(state.student);
+    }
+    storeSet(STORE_KEYS.deck, state.deck);
+    state.index = 0;
+    buildDeckOptions();
+    buildExpressionOptions();
+    renderCard();
+    renderStudentSubs();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------------- Google Sheets bridge (Apps Script web app) ---------------- */
+  var API = { url: "", status: "off", lastSync: 0, message: "", busy: false };
+  var jsonpSeq = 0;
+
+  function cleanApiUrl(value) {
+    var url = String(value == null ? "" : value).trim();
+    url = url.replace(/^[<"'`\s]+/, "").replace(/[>"'`\s]+$/, "");
+    if (!url) return "";
+    if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+    return url;
+  }
+
+  function setApiUrl(value, persist) {
+    API.url = cleanApiUrl(value);
+    if (persist) storeSet(STORE_KEYS.api, API.url);
+  }
+
+  function apiReady() { return !!API.url; }
+
+  function unsyncedSubs() {
+    var out = [];
+    for (var i = 0; i < state.submissions.length; i++) {
+      var sub = state.submissions[i];
+      if (sub && sub.synced !== true) out.push(sub);
+    }
+    return out;
+  }
+
+  function apiQs(params, callbackName) {
+    var parts = [];
+    for (var key in params) {
+      if (!Object.prototype.hasOwnProperty.call(params, key)) continue;
+      var val = params[key];
+      if (val === undefined || val === null) continue;
+      parts.push(encodeURIComponent(key) + "=" + encodeURIComponent(val));
+    }
+    if (callbackName) parts.push("callback=" + encodeURIComponent(callbackName));
+    return parts.join("&");
+  }
+
+  // Apps Script answers with a redirect, and a redirected POST loses its body,
+  // so every call is a plain GET. JSONP is the fallback when fetch is blocked.
+  function jsonpGet(base, params, cb) {
+    var name = "__jeilinJsonp" + (++jsonpSeq);
+    var script = document.createElement("script");
+    var settled = false;
+    var timer = null;
+    var cleanup = function () {
+      try { delete window[name]; } catch (err) { window[name] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+    };
+    var finish = function (data) {
+      if (settled) return;
+      settled = true;
+      if (timer) window.clearTimeout(timer);
+      cleanup();
+      cb(data && typeof data === "object" ? data : { ok: false, error: "bad_response" });
+    };
+    window[name] = finish;
+    timer = window.setTimeout(function () { finish({ ok: false, error: "timeout" }); }, 15000);
+    script.onerror = function () { finish({ ok: false, error: "network" }); };
+    script.src = base + (base.indexOf("?") === -1 ? "?" : "&") + apiQs(params, name);
+    document.head.appendChild(script);
+  }
+
+  function apiGet(params, cb) {
+    var base = API.url;
+    if (!base) { cb({ ok: false, error: "no_url" }); return; }
+    var settled = false;
+    var finish = function (data) { if (settled) return; settled = true; cb(data); };
+    var fallback = function () { if (settled) return; jsonpGet(base, params, finish); };
+    var url = base + (base.indexOf("?") === -1 ? "?" : "&") + apiQs(params);
+
+    if (typeof window.fetch !== "function") { fallback(); return; }
+
+    var controller = null;
+    var timer = null;
+    try {
+      if (typeof window.AbortController === "function") controller = new window.AbortController();
+      var init = { method: "GET", redirect: "follow", cache: "no-store", credentials: "omit" };
+      if (controller) init.signal = controller.signal;
+      timer = window.setTimeout(function () {
+        if (controller) { try { controller.abort(); } catch (err) { /* ignore */ } }
+      }, 12000);
+      window.fetch(url, init)
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error("http_" + (res ? res.status : "0"));
+          return res.text();
+        })
+        .then(function (text) {
+          var data;
+          try { data = JSON.parse(text); } catch (err) { throw new Error("bad_json"); }
+          if (timer) window.clearTimeout(timer);
+          finish(data);
+        })
+        ["catch"](function () {
+          if (timer) window.clearTimeout(timer);
+          fallback();
+        });
+    } catch (err) {
+      fallback();
+    }
+  }
+
+  function cardPayload(card) {
+    return {
+      id: card.id, ko: card.ko, rom: card.rom, cat: card.cat, catLabel: card.catLabel,
+      meaning: card.meaning, example: card.example, exampleEn: card.exampleEn,
+      tip: card.tip, prompt: card.prompt, assign: card.assign, audioUrl: card.audioUrl
+    };
+  }
+
+  function subPayload(sub) {
+    return {
+      id: sub.id,
+      student: sub.name,
+      cardId: sub.exprId,
+      exprKo: sub.exprKo || "",
+      text: sub.text,
+      createdAt: sub.createdAt,
+      feedback: sub.feedback || "",
+      feedbackAt: sub.feedbackAt || "",
+      status: (sub.feedback && String(sub.feedback).trim()) ? "done" : "waiting"
+    };
+  }
+
+  function markApi(ok, message) {
+    API.status = ok ? "on" : "error";
+    API.message = ok ? "" : (message || "연결 실패");
+    if (ok) API.lastSync = Date.now();
+    renderSyncState();
+  }
+
+  function pushCard(card, cb) {
+    if (!apiReady()) { if (cb) cb(false, "no_url"); return; }
+    apiGet({ action: "saveCard", card: JSON.stringify(cardPayload(card)) }, function (res) {
+      var ok = !!(res && res.ok);
+      if (ok) { card.pending = false; saveCards(); }
+      else { card.pending = true; saveCards(); }
+      markApi(ok, res && res.error);
+      if (cb) cb(ok, res && res.error);
+    });
+  }
+
+  function pushDeleteCard(id, cb) {
+    if (!apiReady()) { if (cb) cb(false, "no_url"); return; }
+    apiGet({ action: "deleteCard", id: id }, function (res) {
+      var ok = !!(res && res.ok);
+      markApi(ok, res && res.error);
+      if (cb) cb(ok);
+    });
+  }
+
+  function pushSub(sub, cb) {
+    if (!apiReady()) { if (cb) cb(false, "no_url"); return; }
+    apiGet({ action: "saveSubmission", submission: JSON.stringify(subPayload(sub)) }, function (res) {
+      var ok = !!(res && res.ok);
+      if (ok) { sub.synced = true; saveSubmissions(); }
+      markApi(ok, res && res.error);
+      if (cb) cb(ok, res && res.error);
+    });
+  }
+
+  function pushFeedback(sub, cb) {
+    if (!apiReady()) { if (cb) cb(false, "no_url"); return; }
+    if (sub.synced !== true) { pushSub(sub, cb); return; }
+    apiGet({ action: "saveFeedback", id: sub.id, feedback: sub.feedback || "", feedbackAt: sub.feedbackAt || "" }, function (res) {
+      var ok = !!(res && res.ok);
+      markApi(ok, res && res.error);
+      if (cb) cb(ok);
+    });
+  }
+
+  function pushDeleteSub(id, cb) {
+    if (!apiReady()) { if (cb) cb(false, "no_url"); return; }
+    apiGet({ action: "deleteSubmission", id: id }, function (res) {
+      var ok = !!(res && res.ok);
+      markApi(ok, res && res.error);
+      if (cb) cb(ok);
+    });
+  }
+
+  function pushAllCards(cb) {
+    if (!apiReady()) { if (cb) cb(false); return; }
+    var list = CARDS.slice();
+    var at = 0;
+    var okAll = true;
+    var step = function () {
+      if (at >= list.length) { if (cb) cb(okAll); return; }
+      var card = list[at++];
+      apiGet({ action: "saveCard", card: JSON.stringify(cardPayload(card)) }, function (res) {
+        if (res && res.ok) { card.pending = false; } else { okAll = false; card.pending = true; }
+        step();
+      });
+    };
+    step();
+  }
+
+  function pushUnsyncedSubs(cb) {
+    if (!apiReady()) { if (cb) cb(false); return; }
+    var list = unsyncedSubs();
+    var at = 0;
+    var okAll = true;
+    var step = function () {
+      if (at >= list.length) { saveCards(); saveSubmissions(); if (cb) cb(okAll); return; }
+      var sub = list[at++];
+      apiGet({ action: "saveSubmission", submission: JSON.stringify(subPayload(sub)) }, function (res) {
+        if (res && res.ok) { sub.synced = true; } else { okAll = false; }
+        step();
+      });
+    };
+    step();
+  }
+
+  function normalizeSub(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var text = String(raw.text == null ? "" : raw.text).trim();
+    if (!text) return null;
+    var createdAt = Number(raw.createdAt);
+    if (!isFinite(createdAt) || createdAt <= 0) createdAt = Date.now();
+    var feedbackAt = Number(raw.feedbackAt);
+    if (!isFinite(feedbackAt) || feedbackAt <= 0) feedbackAt = null;
+    return {
+      id: String(raw.id == null ? "" : raw.id).trim() || ("s_" + createdAt.toString(36) + "_" + Math.random().toString(36).slice(2, 7)),
+      name: String(raw.student != null ? raw.student : (raw.name || "")).trim() || "Student",
+      exprId: String(raw.cardId != null ? raw.cardId : (raw.exprId || "")).trim(),
+      exprKo: String(raw.exprKo == null ? "" : raw.exprKo).trim(),
+      text: text,
+      createdAt: createdAt,
+      feedback: String(raw.feedback == null ? "" : raw.feedback).trim(),
+      feedbackAt: feedbackAt,
+      synced: true
+    };
+  }
+
+  function mergeSubs(local, remote) {
+    var byId = {};
+    var order = [];
+    var add = function (sub) {
+      if (!byId[sub.id]) order.push(sub.id);
+      byId[sub.id] = sub;
+    };
+    var i;
+    for (i = 0; i < (remote || []).length; i++) add(remote[i]);
+    for (i = 0; i < (local || []).length; i++) {
+      var sub = local[i];
+      var other = byId[sub.id];
+      if (!other) { add(sub); continue; }
+      var localStamp = sub.feedbackAt || sub.createdAt || 0;
+      var remoteStamp = other.feedbackAt || other.createdAt || 0;
+      if (localStamp > remoteStamp) { sub.synced = false; byId[sub.id] = sub; }
+    }
+    var out = [];
+    for (i = 0; i < order.length; i++) out.push(byId[order[i]]);
+    return out;
+  }
+
+  function applySheetData(data, opts) {
+    var options = opts || {};
+    if (!data || data.ok !== true) return false;
+    var changed = false;
+
+    if (Array.isArray(data.cards)) {
+      var sheetCards = [];
+      for (var i = 0; i < data.cards.length; i++) {
+        var card = normalizeCard(data.cards[i]);
+        if (card) sheetCards.push(card);
+      }
+      // A card typed while the sheet was unreachable is kept and re-sent.
+      var pending = [];
+      for (var p = 0; p < CARDS.length; p++) {
+        if (CARDS[p].pending) pending.push(CARDS[p]);
+      }
+      if (sheetCards.length) {
+        CARDS = sheetCards.concat(pending);
+        saveCards();
+        changed = true;
+        if (pending.length) pushAllCards(null);
+      } else if (options.upload && CARDS.length) {
+        pushAllCards(null);
+      }
+    }
+
+    if (Array.isArray(data.submissions)) {
+      var remoteSubs = [];
+      for (var j = 0; j < data.submissions.length; j++) {
+        var sub = normalizeSub(data.submissions[j]);
+        if (sub) remoteSubs.push(sub);
+      }
+      var merged = mergeSubs(state.submissions, remoteSubs);
+      if (remoteSubs.length) {
+        // The two demo rows belong to the prototype, not to a real class.
+        merged = merged.filter(function (item) { return item.id.indexOf("seed_") !== 0; });
+      }
+      state.submissions = merged;
+      saveSubmissions();
+      changed = true;
+    }
+    return changed;
+  }
+
+  function setSyncBusy(busy) {
+    API.busy = busy;
+    renderSyncState();
+  }
+
+  function renderSyncState() {
+    var pill = $("apiState");
+    var line = $("syncLine");
+    var note = $("deckNote");
+    var urlInput = $("apiUrl");
+
+    if (urlInput && document.activeElement !== urlInput && urlInput.value !== API.url) {
+      urlInput.value = API.url;
+    }
+    if (pill) {
+      pill.className = "status-pill" + (API.status === "on" ? " ok" : API.status === "error" ? " warn" : "");
+      pill.textContent = API.busy
+        ? "동기화 중…"
+        : API.status === "on" ? "연결됨 · Online" : API.status === "error" ? "연결 오류 · Check URL" : "연결 안 됨 · Local only";
+    }
+    if (line) {
+      if (API.lastSync) {
+        line.innerHTML = "마지막 동기화 <b>" + esc(formatStamp(API.lastSync)) + "</b> · 카드 " + CARDS.length + "개 · 제출물 " + state.submissions.length + "건";
+      } else if (API.status === "error" && API.message) {
+        line.textContent = "연결 오류: " + API.message;
+      } else {
+        line.textContent = "아직 동기화하지 않았습니다. Save & Sync를 누르면 시트와 연결돼요.";
+      }
+    }
+    if (note) {
+      var visible = deckList().length;
+      var where = API.status === "on" ? "구글 시트 연결됨" : "이 기기에 저장 중";
+      var who = state.deck.indexOf("student:") === 0 ? state.deck.slice(8) : state.student;
+      note.innerHTML = visible + "개 단어 · " + where + (who ? " · <b>" + esc(who) + "</b> 맞춤 단어장" : "");
+    }
+    var foot = $("footNote");
+    if (foot) {
+      foot.textContent = (state.mode === "student" ? "v2 · 학생 화면" : "Teacher · 선생님 화면") +
+        " · " + (API.status === "on" ? "Google Sheets 연결됨" : "이 브라우저에만 저장");
+    }
+  }
+
+  function syncNow(cb) {
+    if (!apiReady()) {
+      toast("Apps Script 웹 앱 URL을 먼저 붙여 넣어 주세요.");
+      if (cb) cb(false);
+      return;
+    }
+    setSyncBusy(true);
+    apiGet({ action: "ping" }, function (ping) {
+      if (!ping || ping.ok !== true) {
+        API.status = "error";
+        API.message = (ping && ping.error) || "연결 실패";
+        setSyncBusy(false);
+        toast("시트에 연결하지 못했어요. URL과 웹 앱 액세스 설정을 확인해 주세요.");
+        if (cb) cb(false);
+        return;
+      }
+      pushAllCards(function (cardsOk) {
+        pushUnsyncedSubs(function (subsOk) {
+          apiGet({ action: "init" }, function (data) {
+            var ok = !!(data && data.ok === true);
+            if (ok) applySheetData(data);
+            API.status = ok ? "on" : "error";
+            API.message = ok ? "" : ((data && data.error) || "연결 실패");
+            if (ok) API.lastSync = Date.now();
+            setSyncBusy(false);
+            refreshCards();
+            renderStudentSubs();
+            if (ok) {
+              toast("시트와 동기화했어요 · 카드 " + CARDS.length + "개 · 제출물 " + state.submissions.length + "건");
+            } else {
+              toast("동기화하지 못했어요. 연결 상태를 확인해 주세요.");
+            }
+            if (cb) cb(ok && cardsOk && subsOk);
+          });
+        });
+      });
+    });
+  }
+
+  function pullNow(cb) {
+    if (!apiReady()) {
+      toast("Apps Script 웹 앱 URL을 먼저 저장해 주세요.");
+      if (cb) cb(false);
+      return;
+    }
+    setSyncBusy(true);
+    apiGet({ action: "init" }, function (data) {
+      var ok = !!(data && data.ok === true);
+      if (ok) {
+        applySheetData(data);
+        API.status = "on";
+        API.message = "";
+        API.lastSync = Date.now();
+      } else {
+        API.status = "error";
+        API.message = (data && data.error) || "연결 실패";
+      }
+      setSyncBusy(false);
+      refreshCards();
+      renderStudentSubs();
+      toast(ok ? "시트에서 불러왔어요 · 카드 " + CARDS.length + "개" : "불러오지 못했어요. 연결을 확인해 주세요.");
+      if (cb) cb(ok);
+    });
+  }
+
+  function pushNow(cb) {
+    if (!apiReady()) {
+      toast("Apps Script 웹 앱 URL을 먼저 저장해 주세요.");
+      if (cb) cb(false);
+      return;
+    }
+    setSyncBusy(true);
+    pushAllCards(function (cardsOk) {
+      pushUnsyncedSubs(function (subsOk) {
+        setSyncBusy(false);
+        if (cardsOk && subsOk) { API.status = "on"; API.lastSync = Date.now(); renderSyncState(); }
+        toast(cardsOk && subsOk ? "이 기기 내용을 시트에 올렸어요" : "일부 항목을 올리지 못했어요. 다시 시도해 주세요.");
+        if (cb) cb(cardsOk && subsOk);
+      });
+    });
+  }
+
+  function bootSync() {
+    if (!apiReady()) { renderSyncState(); return; }
+    setSyncBusy(true);
+    apiGet({ action: "init" }, function (data) {
+      setSyncBusy(false);
+      if (data && data.ok === true) {
+        applySheetData(data);
+        API.status = "on";
+        API.message = "";
+        API.lastSync = Date.now();
+        refreshCards();
+        renderStudentSubs();
+      } else {
+        API.status = "error";
+        API.message = (data && data.error) || "연결 실패";
+      }
+      renderSyncState();
+    });
+  }
+
+  /* ---------------- teacher: manage cards ---------------- */
+  function clearCardForm() {
+    editingCardId = "";
+    $("cmKo").value = "";
+    $("cmRom").value = "";
+    $("cmMeaning").value = "";
+    $("cmExample").value = "";
+    $("cmExampleEn").value = "";
+    $("cmTip").value = "";
+    $("cmPrompt").value = "";
+    $("cmCat").value = "office";
+    $("cmAssign").value = "all";
+    $("cmAudio").value = "";
+    $("cmTitle").textContent = "새 단어 카드 · New card";
+    $("cmSave").textContent = "카드 저장 · Save card";
+    $("cmHint").textContent = "저장하면 학생 화면과 이 기기에 바로 반영됩니다.";
+    renderCardList();
+  }
+
+  function fillCardForm(card) {
+    editingCardId = card ? card.id : "";
+    $("cmKo").value = card ? card.ko : "";
+    $("cmRom").value = card ? card.rom : "";
+    $("cmMeaning").value = card ? card.meaning : "";
+    $("cmExample").value = card ? card.example : "";
+    $("cmExampleEn").value = card ? card.exampleEn : "";
+    $("cmTip").value = card ? card.tip : "";
+    $("cmPrompt").value = card ? card.prompt : "";
+    $("cmCat").value = card ? card.cat : "office";
+    $("cmAssign").value = card ? card.assign : "all";
+    $("cmAudio").value = card ? card.audioUrl : "";
+    $("cmTitle").textContent = card ? "카드 수정 · Edit card" : "새 단어 카드 · New card";
+    $("cmSave").textContent = card ? "수정 저장 · Save changes" : "카드 저장 · Save card";
+    $("cmHint").textContent = card ? "수정 중: " + card.ko + " · 저장하면 학생 화면에 바로 반영됩니다." : "저장하면 학생 화면과 이 기기에 바로 반영됩니다.";
+    renderCardList();
+    if (window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderCardList() {
+    var list = $("cardList");
+    if (!list) return;
+    list.innerHTML = "";
+    if ($("cardCountInline")) $("cardCountInline").textContent = CARDS.length + "개";
+
+    if (!CARDS.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      empty.innerHTML = '<span class="emoji">🗂️</span>등록된 단어가 없어요.<br />No cards yet — add the first one on the left.';
+      list.appendChild(empty);
+      return;
+    }
+
+    for (var i = 0; i < CARDS.length; i++) {
+      var card = CARDS[i];
+      var owners = assignList(card);
+      var item = document.createElement("article");
+      item.className = "cm-item" + (card.id === editingCardId ? " editing" : "");
+      item.setAttribute("data-id", card.id);
+      var tags = '<span class="tag">' + esc(card.catLabel) + "</span>" +
+        '<span class="tag owner">' + (owners.indexOf("all") !== -1 ? "전체 · all" : esc(owners.join(", "))) + "</span>" +
+        (card.audioUrl ? '<span class="tag audio">🔊 mp3</span>' : '<span class="tag">기기 음성</span>');
+      item.innerHTML = "" +
+        '<div class="cm-item-top">' +
+          '<div style="min-width:0">' +
+            '<p class="cm-ko">' + esc(card.ko) + "</p>" +
+            (card.rom ? '<p class="cm-rom">' + esc(card.rom) + "</p>" : "") +
+          "</div>" +
+          '<div class="cm-item-actions">' +
+            '<button type="button" class="mini-btn" data-act="edit" data-id="' + esc(card.id) + '">수정</button>' +
+            '<button type="button" class="mini-btn danger" data-act="deleteCard" data-id="' + esc(card.id) + '">삭제</button>' +
+          "</div>" +
+        "</div>" +
+        (card.meaning ? '<p class="cm-mean">' + esc(card.meaning) + "</p>" : "") +
+        '<div class="cm-tags">' + tags + "</div>";
+      list.appendChild(item);
+    }
+  }
+
+  function saveCardFromForm() {
+    var wasEdit = !!editingCardId;
+    var raw = {
+      id: editingCardId || newCardId(),
+      ko: $("cmKo").value.trim(),
+      rom: $("cmRom").value.trim(),
+      meaning: $("cmMeaning").value.trim(),
+      example: $("cmExample").value.trim(),
+      exampleEn: $("cmExampleEn").value.trim(),
+      tip: $("cmTip").value.trim(),
+      prompt: $("cmPrompt").value.trim(),
+      cat: $("cmCat").value,
+      assign: $("cmAssign").value,
+      audioUrl: $("cmAudio").value.trim()
+    };
+    if (!raw.ko) { toast("한국어 표현을 넣어 주세요."); $("cmKo").focus(); return; }
+    if (!raw.meaning) { toast("영어 뜻을 넣어 주세요."); $("cmMeaning").focus(); return; }
+
+    var card = upsertCard(raw);
+    if (!card) { toast("카드를 저장하지 못했어요."); return; }
+
+    refreshCards();
+    if (wasEdit) {
+      editingCardId = card.id;
+      renderCardList();
+      $("cmHint").textContent = "수정 저장됨 · " + formatStamp(Date.now());
+    } else {
+      clearCardForm();
+    }
+
+    var base = wasEdit ? "카드를 수정했어요" : "카드를 추가했어요";
+    if (!apiReady()) {
+      toast(base + " · 이 기기에 저장");
+      return;
+    }
+    pushCard(card, function (ok) {
+      toast(ok ? base + " · 시트에도 저장 ✓" : base + " · 시트 저장 실패(다음 동기화 때 재시도)");
+    });
+  }
+
+  function deleteCardById(id) {
+    var target = cardById(id);
+    if (!target) return;
+    openModal({
+      title: "카드를 삭제할까요? · Delete card?",
+      body: "‘" + target.ko + "’ 카드를 학생 화면에서 지웁니다." +
+        (apiReady() ? " 구글 시트에서도 함께 삭제됩니다." : "") + " This can't be undone.",
+      okLabel: "삭제 · Delete",
+      onOk: function () {
+        removeCard(id);
+        if (editingCardId === id) clearCardForm();
+        refreshCards();
+        if (apiReady()) pushDeleteCard(id);
+        toast("카드를 삭제했어요");
+      }
+    });
+  }
+
+  function refreshCards() {
+    buildDeckOptions();
+    buildExpressionOptions();
+    renderAll();
+  }
+
+  /* ---------------- teacher: share links ---------------- */
+  function appHome() {
+    var loc = window.location;
+    if (loc.protocol === "http:" || loc.protocol === "https:") {
+      return loc.origin + loc.pathname.replace(/index\.html$/, "");
+    }
+    return APP_HOME;
+  }
+
+  function buildShareLink() {
+    var input = $("linkStudent");
+    var who = input ? input.value.trim().toLowerCase() : "";
+    var params = [];
+    if (API.url) params.push("api=" + encodeURIComponent(API.url));
+    if (who) params.push("student=" + encodeURIComponent(who));
+    return appHome() + (params.length ? "?" + params.join("&") : "");
+  }
+
+  function refreshShareLink() {
+    var out = $("linkOut");
+    if (out) out.value = buildShareLink();
+  }
+
+  function copyText(text) {
+    var done = function () { toast("복사했어요 · 붙여넣기 하세요"); };
+    var legacy = function () {
+      var input = $("linkOut");
+      try {
+        input.removeAttribute("readonly");
+        input.select();
+        input.setSelectionRange(0, 99999);
+        var ok = document.execCommand("copy");
+        input.setAttribute("readonly", "readonly");
+        if (ok) done(); else toast("링크를 길게 눌러 직접 복사해 주세요");
+      } catch (err) {
+        toast("링크를 길게 눌러 직접 복사해 주세요");
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done)["catch"](legacy);
+      return;
+    }
+    legacy();
+  }
+
   /* ---------------- seed / persistence ---------------- */
   function seedSubmissions() {
     var now = Date.now();
     return [
       {
         id: "seed_mia",
+        synced: true,
         name: "Mia",
         exprId: "kaltoe",
         text: "오늘은 친구 생일이라 6시에 칼퇴했어요. 팀장님께는 점심때 미리 말씀드렸습니다.",
@@ -1012,6 +2139,7 @@
       },
       {
         id: "seed_alex",
+        synced: true,
         name: "Alex",
         exprId: "hwagin",
         text: "이번 주 회의 자료 확인 부탁드립니다. 수정할 부분이 있으면 편하게 알려 주세요.",
@@ -1028,6 +2156,8 @@
   }
 
   function loadState() {
+    loadCards();
+
     var subs = storeGet(STORE_KEYS.subs, null);
     if (!Array.isArray(subs)) {
       subs = seedSubmissions();
@@ -1054,8 +2184,8 @@
   }
 
   function exprById(id) {
-    for (var i = 0; i < EXPRESSIONS.length; i++) {
-      if (EXPRESSIONS[i].id === id) return EXPRESSIONS[i];
+    for (var i = 0; i < CARDS.length; i++) {
+      if (CARDS[i].id === id) return CARDS[i];
     }
     return null;
   }
@@ -1296,6 +2426,13 @@
     var play = $("playMineBtn");
     var playLabel = $("playLabel");
     if (!btn || !play) return;
+    if (!currentCard()) {
+      btn.disabled = true;
+      play.disabled = true;
+      if (label) label.textContent = "Record";
+      return;
+    }
+    btn.disabled = false;
 
     btn.classList.toggle("recording", rec.recording);
     btn.setAttribute("aria-pressed", rec.recording ? "true" : "false");
@@ -1318,12 +2455,20 @@
   }
 
   function syncVoiceForCard() {
-    if (rec.recording && rec.cardId !== currentCard().id) stopRecording();
+    var card = currentCard();
+    if (!card) {
+      if (rec.recording) stopRecording();
+      stopPlayback();
+      stopSpeakAudio();
+      updateVoiceUI();
+      return;
+    }
+    if (rec.recording && rec.cardId !== card.id) stopRecording();
     stopPlayback();
     stopSpeakAudio();
     updateVoiceUI();
     if (!rec.recording) {
-      voiceNote(hasClip(currentCard().id)
+      voiceNote(hasClip(card.id)
         ? "Your recording for this card is ready — compare it with 🔊 Listen."
         : "Listen first, then record your voice and compare. Recordings stay on this device.");
     }
@@ -1353,6 +2498,7 @@
 
   function startRecording() {
     if (rec.recording) return;
+    if (!currentCard()) return;
 
     stopPlayback();
     stopSpeakAudio();
@@ -1409,7 +2555,8 @@
 
     rec.recorder = recorder;
     rec.chunks = [];
-    rec.cardId = currentCard().id;
+    var cardNow = currentCard();
+    rec.cardId = cardNow ? cardNow.id : null;
     rec.recording = true;
 
     recorder.ondataavailable = function (event) {
@@ -1491,7 +2638,9 @@
 
   function playMyVoice() {
     if (rec.recording) return;
-    var clip = rec.clips[currentCard().id];
+    var cardNow = currentCard();
+    if (!cardNow) return;
+    var clip = rec.clips[cardNow.id];
     if (!clip) return;
 
     if (rec.playing) {
@@ -1528,20 +2677,53 @@
   }
 
   /* ---------------- flashcard ---------------- */
-  function currentCard() { return EXPRESSIONS[state.index]; }
+  function currentCard() {
+    var deck = deckList();
+    if (!deck.length) return null;
+    if (state.index < 0 || state.index >= deck.length) state.index = 0;
+    return deck[state.index];
+  }
 
   function renderCard() {
-    var card = currentCard();
-    var total = EXPRESSIONS.length;
+    var deck = deckList();
+    var stage = $("flashStage");
+    var emptyBox = $("flashEmpty");
+
+    if (!deck.length) {
+      if (stage) stage.hidden = true;
+      if (emptyBox) {
+        emptyBox.hidden = false;
+        var label = state.deck.indexOf("student:") === 0
+          ? state.deck.slice(8) + " 맞춤 단어장"
+          : state.deck === "all" ? "전체 단어장" : (CAT_LABEL[state.deck] || state.deck) + " 단어장";
+        if ($("flashEmptyText")) $("flashEmptyText").textContent = label + "에 카드가 아직 없어요.";
+      }
+      if ($("deckSummary")) $("deckSummary").textContent = "0 phrases · 이 단어장은 아직 비어 있어요";
+      renderSyncState();
+      return;
+    }
+
+    if (state.index < 0 || state.index >= deck.length) state.index = 0;
+    var card = deck[state.index];
+    var total = deck.length;
+
+    if (stage) stage.hidden = false;
+    if (emptyBox) emptyBox.hidden = true;
+    if ($("deckSummary")) {
+      $("deckSummary").textContent = total + (total === 1 ? " phrase" : " phrases") +
+        " · about " + Math.max(2, Math.round(total * 0.8)) + " minutes";
+    }
 
     $("frontExpr").textContent = card.ko;
     $("frontRom").textContent = card.rom;
+    $("frontRom").hidden = !card.rom;
     $("frontIndex").textContent = pad(state.index + 1) + " / " + pad(total);
     $("backKo").textContent = card.ko;
     $("backMeaning").textContent = card.meaning;
     $("backExample").textContent = card.example;
     $("backExampleEn").textContent = card.exampleEn;
-    $("backTip").innerHTML = "<b>Nuance</b> · " + esc(card.tip);
+    if ($("exampleBox")) $("exampleBox").hidden = !card.example && !card.exampleEn;
+    $("backTip").innerHTML = card.tip ? "<b>Nuance</b> · " + esc(card.tip) : "";
 
     [["frontBadge", "backBadge"]].forEach(function (pair) {
       pair.forEach(function (id) {
@@ -1575,7 +2757,7 @@
   function renderDots() {
     var wrap = $("dots");
     wrap.innerHTML = "";
-    EXPRESSIONS.forEach(function (item, i) {
+    deckList().forEach(function (item, i) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "dot";
@@ -1602,25 +2784,46 @@
   }
 
   function goToCard(nextIndex) {
-    var total = EXPRESSIONS.length;
-    state.index = (nextIndex + total) % total;
+    var total = deckList().length;
+    if (!total) return;
+    state.index = ((nextIndex % total) + total) % total;
     renderCard();
   }
 
   /* ---------------- writing form ---------------- */
   function buildExpressionOptions() {
     var select = $("exprSelect");
+    if (!select) return;
+    var deck = deckList();
+    var previous = select.value;
     select.innerHTML = "";
-    EXPRESSIONS.forEach(function (item) {
+    if (!deck.length) {
+      var blank = document.createElement("option");
+      blank.value = "";
+      blank.textContent = "선생님이 단어를 추가하면 여기에서 고를 수 있어요";
+      select.appendChild(blank);
+      return;
+    }
+    deck.forEach(function (item) {
       var opt = document.createElement("option");
       opt.value = item.id;
       opt.textContent = item.ko + " — " + item.meaning;
       select.appendChild(opt);
     });
+    var keep = false;
+    for (var i = 0; i < select.options.length; i++) {
+      if (select.options[i].value === previous) { keep = true; break; }
+    }
+    select.value = keep ? previous : select.options[0].value;
   }
 
   function updatePrompt() {
-    var card = exprById($("exprSelect").value) || EXPRESSIONS[0];
+    var select = $("exprSelect");
+    var card = select && select.value ? exprById(select.value) : (deckList()[0] || null);
+    if (!card) {
+      $("writePrompt").textContent = "선생님이 단어를 추가하면 여기에서 표현을 골라 쓸 수 있어요.";
+      return;
+    }
     $("writePrompt").innerHTML = "<b>" + esc(card.ko) + "</b> · " + esc(card.prompt);
   }
 
@@ -1648,11 +2851,15 @@
   function submitHomework() {
     var name = $("studentName").value.trim();
     var text = $("writingText").value.trim();
-    var expr = exprById($("exprSelect").value) || EXPRESSIONS[0];
+    var expr = exprById($("exprSelect").value) || deckList()[0] || null;
 
     if (!name) {
       toast("Please add your name first.");
       $("studentName").focus();
+      return;
+    }
+    if (!expr) {
+      toast("선생님이 단어를 추가한 뒤에 제출할 수 있어요.");
       return;
     }
     if (text.length < 5) {
@@ -1661,15 +2868,18 @@
       return;
     }
 
-    state.submissions.unshift({
+    var sub = {
       id: uid(),
       name: name,
       exprId: expr.id,
+      exprKo: expr.ko,
       text: text,
       createdAt: Date.now(),
       feedback: "",
-      feedbackAt: null
-    });
+      feedbackAt: null,
+      synced: false
+    };
+    state.submissions.unshift(sub);
     saveSubmissions();
     storeSet(STORE_KEYS.name, name);
     setGreetingName(name);
@@ -1678,10 +2888,18 @@
     updateCharCount();
     renderStudentSubs();
     renderTeacher();
-    toast("Homework submitted! Your teacher will reply soon ✎");
+
+    if (apiReady()) {
+      toast("Homework sent to your teacher ✎");
+      pushSub(sub, function (ok) {
+        if (!ok) toast("Submitted on this device · 시트 저장은 나중에 다시 시도합니다");
+      });
+    } else {
+      toast("Homework submitted! Your teacher will reply soon ✎");
+    }
   }
 
-  function submissionCard(sub) {
+  function submissionCard(sub, isNew) {
     var expr = exprById(sub.exprId);
     var ko = expr ? expr.ko : (sub.exprKo || "표현");
     var hasFeedback = !!(sub.feedback && sub.feedback.trim());
@@ -1691,7 +2909,7 @@
     wrapper.className = "sub-card";
 
     var statusHtml = hasFeedback
-      ? '<span class="status done">Feedback in</span>'
+      ? '<span class="status done">Feedback in' + (isNew ? '<span class="new-dot">NEW</span>' : "") + "</span>"
       : '<span class="status wait">Waiting</span>';
 
     var html = "" +
@@ -1717,13 +2935,75 @@
     return wrapper;
   }
 
+  function studentKey() {
+    if (state.student) return String(state.student).toLowerCase();
+    var input = $("studentName");
+    return input ? input.value.trim().toLowerCase() : "";
+  }
+
+  // With a student link (?student=mina) the student only sees their own work.
+  function mySubmissions() {
+    var key = studentKey();
+    if (!key) return state.submissions.slice();
+    var matched = state.submissions.filter(function (sub) {
+      return String(sub.name || "").toLowerCase() === key;
+    });
+    // A name typed in the form that matches nothing yet should not hide the demo rows.
+    if (!matched.length && !state.student) return state.submissions.slice();
+    return matched;
+  }
+
+  function seenFeedback() {
+    var map = storeGet(STORE_KEYS.seen, {});
+    return map && typeof map === "object" ? map : {};
+  }
+
+  function markFeedbackSeen(subs) {
+    var map = seenFeedback();
+    var changed = false;
+    (subs || []).forEach(function (sub) {
+      if (sub && sub.feedback && sub.feedbackAt && map[sub.id] !== sub.feedbackAt) {
+        map[sub.id] = sub.feedbackAt;
+        changed = true;
+      }
+    });
+    if (changed) storeSet(STORE_KEYS.seen, map);
+  }
+
+  function renderMyFeedback(mine) {
+    var box = $("myFeedback");
+    if (!box) return;
+    var latest = null;
+    for (var i = 0; i < (mine || []).length; i++) {
+      var sub = mine[i];
+      if (!sub.feedback || !String(sub.feedback).trim()) continue;
+      if (!latest || (sub.feedbackAt || 0) > (latest.feedbackAt || 0)) latest = sub;
+    }
+    if (!latest) { box.hidden = true; return; }
+
+    var map = seenFeedback();
+    var isNew = !!(latest.feedbackAt && map[latest.id] !== latest.feedbackAt);
+    var expr = exprById(latest.exprId);
+    box.hidden = false;
+    box.classList.toggle("is-new", isNew);
+    $("mfLabel").innerHTML = "선생님 피드백 · Teacher feedback" + (isNew ? '<span class="new-dot">NEW</span>' : "");
+    $("mfWhen").textContent = formatStamp(latest.feedbackAt || latest.createdAt);
+    $("mfQuote").textContent = latest.feedback;
+    $("mfPhrase").textContent = "✎ " + (expr ? expr.ko : (latest.exprKo || "표현")) + " · " + (latest.name || "");
+  }
+
   function renderStudentSubs() {
     var list = $("studentSubs");
     var count = $("studentSubCount");
-    list.innerHTML = "";
-    count.textContent = state.submissions.length + " total";
+    if (!list || !count) return;
 
-    if (!state.submissions.length) {
+    var mine = mySubmissions();
+    var map = seenFeedback();
+    list.innerHTML = "";
+    count.textContent = mine.length + " total";
+    renderMyFeedback(mine);
+
+    if (!mine.length) {
       var empty = document.createElement("div");
       empty.className = "empty";
       empty.innerHTML = '<span class="emoji">✎</span>No homework yet.<br />Write your first sentence — your teacher will reply here.';
@@ -1731,11 +3011,12 @@
       return;
     }
 
-    var sorted = state.submissions.slice().sort(function (a, b) {
+    var sorted = mine.slice().sort(function (a, b) {
       return (b.createdAt || 0) - (a.createdAt || 0);
     });
     sorted.forEach(function (sub) {
-      list.appendChild(submissionCard(sub));
+      var isNew = !!(sub.feedback && sub.feedbackAt && map[sub.id] !== sub.feedbackAt);
+      list.appendChild(submissionCard(sub, isNew));
     });
   }
 
@@ -1750,7 +3031,9 @@
     $("countAll").textContent = all;
     $("countPending").textContent = pending;
     $("countDone").textContent = done;
-    $("teacherSummary").textContent = "제출 " + all + "건 · 피드백 대기 " + pending + "건 · 완료 " + done + "건";
+    if (state.teacherTab === "subs" && $("teacherSummary")) {
+      $("teacherSummary").textContent = "제출 " + all + "건 · 피드백 대기 " + pending + "건 · 완료 " + done + "건";
+    }
 
     var list = $("teacherList");
     list.innerHTML = "";
@@ -1840,6 +3123,14 @@
     saveSubmissions();
     renderTeacher();
     renderStudentSubs();
+    if (apiReady()) {
+      pushFeedback(sub, function (ok) {
+        toast(ok
+          ? "Feedback saved for " + sub.name + " · 학생 화면에 보입니다 ✓"
+          : "Feedback saved on this device · 시트에는 다음 동기화 때 저장됩니다");
+      });
+      return;
+    }
     toast("Feedback saved for " + sub.name + " · 저장 완료");
   }
 
@@ -1859,6 +3150,7 @@
         saveSubmissions();
         renderTeacher();
         renderStudentSubs();
+        if (apiReady()) pushDeleteSub(id);
         toast("Submission deleted · 삭제 완료");
       }
     });
@@ -1880,6 +3172,36 @@
     });
   }
 
+  /* ---------------- teacher tabs ---------------- */
+  function setTeacherTab(name) {
+    state.teacherTab = name || "subs";
+    var tabs = document.querySelectorAll(".ttab");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-pane") === state.teacherTab ? "true" : "false");
+    }
+    if ($("paneSubs")) $("paneSubs").hidden = state.teacherTab !== "subs";
+    if ($("paneCards")) $("paneCards").hidden = state.teacherTab !== "cards";
+    if ($("paneSheets")) $("paneSheets").hidden = state.teacherTab !== "sheets";
+
+    if (state.teacherTab === "cards") {
+      if ($("teacherTitle")) $("teacherTitle").textContent = "단어 관리 · Manage cards";
+      if ($("teacherSummary")) $("teacherSummary").textContent = "카드 " + CARDS.length + "개 · 학생별·레벨별로 배정할 수 있어요";
+      renderCardList();
+    } else if (state.teacherTab === "sheets") {
+      if ($("teacherTitle")) $("teacherTitle").textContent = "Google Sheets 연결 · Free database";
+      if ($("teacherSummary")) {
+        $("teacherSummary").textContent = API.status === "on"
+          ? "연결됨 · 카드 " + CARDS.length + "개 동기화"
+          : "시트를 연결하면 여러 기기에서 함께 써요";
+      }
+      renderSyncState();
+      refreshShareLink();
+    } else {
+      if ($("teacherTitle")) $("teacherTitle").textContent = "학생 제출 현황 · Submissions";
+      renderTeacher();
+    }
+  }
+
   /* ---------------- pin ---------------- */
   function lockTeacher() {
     state.teacherUnlocked = false;
@@ -1894,7 +3216,8 @@
     state.teacherUnlocked = true;
     $("lockWrap").hidden = true;
     $("teacherPanel").hidden = false;
-    renderTeacher();
+    renderAll();
+    setTeacherTab(state.teacherTab || "subs");
     toast("Teacher mode unlocked · 선생님 모드");
   }
 
@@ -1939,9 +3262,7 @@
     $("teacherView").hidden = isStudent;
     $("modeStudent").setAttribute("aria-selected", isStudent ? "true" : "false");
     $("modeTeacher").setAttribute("aria-selected", isStudent ? "false" : "true");
-    $("footNote").textContent = isStudent
-      ? "Prototype v1 · Data stays in this browser"
-      : "Teacher mode · Data stays in this browser · 제출물은 이 브라우저에만 저장됩니다";
+    renderSyncState();
 
     if (rec.recording) stopRecording();
     stopPlayback();
@@ -1962,6 +3283,10 @@
     $("writePanel").hidden = isFlash;
     $("tabFlash").setAttribute("aria-selected", isFlash ? "true" : "false");
     $("tabWrite").setAttribute("aria-selected", isFlash ? "false" : "true");
+    if (!isFlash) {
+      renderStudentSubs();
+      markFeedbackSeen(mySubmissions());
+    }
   }
 
   /* ---------------- render all ---------------- */
@@ -1969,6 +3294,8 @@
     renderCard();
     renderStudentSubs();
     renderTeacher();
+    renderCardList();
+    renderSyncState();
     updatePrompt();
     updateCharCount();
   }
@@ -2046,11 +3373,12 @@
     $("nextBtn").addEventListener("click", function () { goToCard(state.index + 1); });
 
     $("learnBtn").addEventListener("click", function () {
+      if (!currentCard()) return;
       var id = currentCard().id;
       var at = state.learned.indexOf(id);
       if (at === -1) {
         state.learned.push(id);
-        toast("Marked as learned (" + state.learned.length + "/" + EXPRESSIONS.length + ")");
+        toast("Marked as learned (" + state.learned.length + "/" + deckList().length + ")");
       } else {
         state.learned.splice(at, 1);
         toast("Moved back to your review list");
@@ -2131,16 +3459,151 @@
         if (state.mode === "student" && state.tab === "flash" && state.flipped) setFlipped(false);
       }
     });
+
+    /* ---- student deck picker ---- */
+    if ($("deckSelect")) {
+      $("deckSelect").addEventListener("change", function () { setDeck(this.value); });
+    }
+    if ($("studentName")) {
+      $("studentName").addEventListener("input", function () {
+        if (!state.student) renderStudentSubs();
+      });
+    }
+    if ($("refreshMine")) {
+      $("refreshMine").addEventListener("click", function () {
+        if (!apiReady()) {
+          toast("선생님이 시트를 연결하면 피드백을 여기서 바로 받아와요.");
+          return;
+        }
+        pullNow(function (ok) {
+          if (ok) { markFeedbackSeen(mySubmissions()); renderStudentSubs(); }
+        });
+      });
+    }
+
+    /* ---- teacher tabs ---- */
+    var ttabs = document.querySelectorAll(".ttab");
+    for (var t = 0; t < ttabs.length; t++) {
+      (function (btn) {
+        btn.addEventListener("click", function () { setTeacherTab(btn.getAttribute("data-pane")); });
+      })(ttabs[t]);
+    }
+
+    /* ---- card manager ---- */
+    if ($("cardList")) {
+      $("cardList").addEventListener("click", function (event) {
+        var btn = event.target.closest ? event.target.closest("button[data-act]") : null;
+        if (!btn) return;
+        var id = btn.getAttribute("data-id");
+        if (btn.getAttribute("data-act") === "edit") fillCardForm(cardById(id));
+        else deleteCardById(id);
+      });
+    }
+    if ($("cmSave")) $("cmSave").addEventListener("click", saveCardFromForm);
+    if ($("cmClear")) $("cmClear").addEventListener("click", clearCardForm);
+
+    /* ---- google sheets ---- */
+    if ($("apiSave")) {
+      $("apiSave").addEventListener("click", function () {
+        var url = cleanApiUrl($("apiUrl").value);
+        if (!url) { toast("Apps Script 웹 앱 URL을 붙여 넣어 주세요."); $("apiUrl").focus(); return; }
+        $("apiUrl").value = url;
+        setApiUrl(url, true);
+        refreshShareLink();
+        toast("저장했어요 · 시트와 동기화 중…");
+        syncNow();
+      });
+    }
+    if ($("apiTest")) {
+      $("apiTest").addEventListener("click", function () {
+        if (!apiReady()) { toast("먼저 URL을 저장해 주세요."); return; }
+        setSyncBusy(true);
+        apiGet({ action: "ping" }, function (res) {
+          setSyncBusy(false);
+          if (res && res.ok) {
+            API.status = "on";
+            renderSyncState();
+            toast("연결됐어요 · 카드 " + (res.cards || 0) + "개 · 제출물 " + (res.submissions || 0) + "건");
+          } else {
+            API.status = "error";
+            API.message = (res && res.error) || "연결 실패";
+            renderSyncState();
+            toast("연결하지 못했어요. 웹 앱 액세스가 ‘모든 사용자’인지 확인해 주세요.");
+          }
+        });
+      });
+    }
+    if ($("apiPull")) $("apiPull").addEventListener("click", function () { pullNow(); });
+    if ($("apiPush")) $("apiPush").addEventListener("click", function () { pushNow(); });
+    if ($("apiDisconnect")) {
+      $("apiDisconnect").addEventListener("click", function () {
+        openModal({
+          title: "시트 연결을 해제할까요?",
+          body: "이 기기에서만 연결을 끊습니다. 구글 시트에 저장된 단어와 제출물은 그대로 남아 있어요.",
+          okLabel: "해제 · Disconnect",
+          onOk: function () {
+            setApiUrl("", true);
+            API.status = "off";
+            API.lastSync = 0;
+            API.message = "";
+            if ($("apiUrl")) $("apiUrl").value = "";
+            renderSyncState();
+            refreshShareLink();
+            toast("시트 연결을 해제했어요 · 이 기기에만 저장");
+          }
+        });
+      });
+    }
+    if ($("linkStudent")) $("linkStudent").addEventListener("input", refreshShareLink);
+    if ($("linkCopy")) $("linkCopy").addEventListener("click", function () { copyText(buildShareLink()); });
   }
 
   /* ---------------- boot ---------------- */
+  function readUrlParams() {
+    var params = {};
+    try {
+      var query = window.location.search.replace(/^\?/, "");
+      var pairs = query.split("&");
+      for (var i = 0; i < pairs.length; i++) {
+        if (!pairs[i]) continue;
+        var at = pairs[i].indexOf("=");
+        var key = decodeURIComponent(at === -1 ? pairs[i] : pairs[i].slice(0, at)).toLowerCase();
+        var value = at === -1 ? "" : decodeURIComponent(pairs[i].slice(at + 1).replace(/\+/g, " "));
+        params[key] = value;
+      }
+    } catch (err) { /* ignore a broken query string */ }
+    return params;
+  }
+
   function init() {
-    buildExpressionOptions();
     loadState();
+    var params = readUrlParams();
+
+    // A link may carry the sheet URL (?api=…), so a student needs no setup.
+    setApiUrl(params.api || storeGet(STORE_KEYS.api, ""), false);
+    if (params.api) storeSet(STORE_KEYS.api, API.url);
+
+    var storedStudent = storeGet(STORE_KEYS.student, "");
+    state.student = String(params.student || storedStudent || "").toLowerCase().trim();
+    var storedDeck = storeGet(STORE_KEYS.deck, "");
+    state.deck = String(params.deck || storedDeck || "all").toLowerCase().trim();
+    if (params.student) {
+      state.deck = "student:" + state.student;
+      storeSet(STORE_KEYS.student, state.student);
+    }
+    if (state.student) {
+      setGreetingName(state.student);
+      if ($("studentName") && !$("studentName").value.trim()) $("studentName").value = state.student;
+    }
+
     bindEvents();
+    buildDeckOptions();
+    buildExpressionOptions();
     renderAll();
     switchTab("flash");
     setMode("student");
+    renderSyncState();
+    bootSync();
   }
 
   if (document.readyState === "loading") {
