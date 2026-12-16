@@ -3,6 +3,7 @@
 외국인 학습자를 위한 한국어 학습 웹앱입니다. 파일 하나(`index.html`)로 동작하고, GitHub Pages에서 https 주소로 바로 열립니다.
 
 - **학생**: 단어장 선택(All / Basic / Office / K-Drama / 학생별 맞춤), 플래시카드, 발음 듣기, 내 목소리 녹음·비교(녹음은 브라우저 안에서만 처리), 쓰기 숙제 제출, **선생님 피드백 확인**
+- **체험수업 맛보기(Preply·어메이징토커 Trial)**: 상단 선생님 인사 카드(접기/펼치기 · 경력 3줄 · 목표 3버튼 `Office & Career` / `K-Drama & Daily` / `TOPIK & Grammar` → 추천 단어장 필터 + `In our trial lesson, we'll…` 미리보기 전환 · `Try 1-Min Korean Preview →`), **1-Min Trial Mission**(Listen·Record·Write 자동 체크 3단계 진행바, 완료 시 축하 배너와 `Copy my 1-min practice note` 버튼), 하단 체험수업 안내 카드
 - **선생님**(PIN `1234`): 제출 현황·피드백, **단어 관리(추가·수정·삭제·배정)**, **Google Sheets 연결**
 
 ## 학생 링크

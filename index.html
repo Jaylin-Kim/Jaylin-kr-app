@@ -118,13 +118,13 @@
   .view{animation:rise .38s cubic-bezier(.2,.8,.25,1) both}
   @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .greeting{
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;
-    margin:4px 2px 18px;color:var(--muted);font-size:13.5px;
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;
+    margin:2px 2px 12px;color:var(--muted);font-size:13px;
   }
   .greeting strong{color:var(--ink);font-weight:700}
 
   .tabs{
-    display:flex;gap:22px;border-bottom:1px solid var(--line-strong);margin:0 2px 26px;
+    display:flex;gap:22px;border-bottom:1px solid var(--line-strong);margin:0 2px 22px;
   }
   .tab{
     position:relative;border:0;background:none;padding:10px 2px 11px;
@@ -621,8 +621,8 @@
 
   /* ---------- deck picker ---------- */
   .deckbar{
-    display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
-    margin:0 2px 20px;padding:12px 14px;border-radius:18px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;
+    margin:0 2px 14px;padding:11px 13px;border-radius:18px;
     background:rgba(255,253,249,.8);border:1px solid var(--line);box-shadow:var(--shadow-sm);
   }
   .deckbar-title{
@@ -706,6 +706,175 @@
   }
   .empty-flash .emoji{display:block;font-size:24px;margin-bottom:10px;opacity:.85}
 
+  /* ---------- trial intro (체험수업 맛보기) ---------- */
+  .trial-intro{
+    position:relative;margin:0 0 13px;padding:14px 15px 13px;border-radius:24px;
+    background:
+      radial-gradient(280px 140px at 100% 0%, rgba(194,109,74,.16), transparent 70%),
+      var(--card);
+    border:1px solid var(--line);box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  @media (min-width:720px){ .trial-intro{padding:20px 22px 18px;margin-bottom:16px} }
+  .trial-intro::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:linear-gradient(90deg,var(--clay),#D99070 55%,#E7B99E);opacity:.92;
+  }
+  .ti-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .ti-hello{display:flex;align-items:center;gap:10px;min-width:0}
+  .ti-avatar{
+    flex:none;width:36px;height:36px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    background:var(--clay);color:#FFF6EE;font-family:var(--font-display);font-weight:800;font-size:16px;
+    box-shadow:0 10px 20px -14px rgba(194,109,74,.95);
+  }
+  .ti-kicker{
+    font-family:var(--font-display);font-size:9.5px;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--clay-deep);white-space:nowrap;
+  }
+  .ti-hello h2{margin-top:1px;font-size:18px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+  .ti-hello h2 small{font-family:var(--font-display);font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.01em;margin-left:3px}
+  .ti-toggle{
+    flex:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:4px 12px;
+    border-radius:999px;border:1px solid var(--line-strong);background:#FBF4EA;color:var(--muted);
+    font-weight:700;font-size:11.5px;
+  }
+  .ti-toggle:hover{color:var(--ink);border-color:#D8C4B0}
+  .ti-toggle .ti-arrow{display:inline-block;transition:transform .22s ease;font-size:10px}
+  .trial-intro.is-collapsed .ti-body{display:none}
+  .trial-intro.is-collapsed .ti-toggle .ti-arrow{transform:rotate(180deg)}
+  .ti-body{margin-top:9px}
+  .ti-strengths{list-style:none;display:flex;flex-wrap:wrap;gap:4px 5px;margin:0;padding:0}
+  .ti-strengths li{
+    display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;
+    background:#F5EBDE;border:1px solid #EADCCB;color:#5F4D40;
+    font-family:var(--font-display);font-size:10.5px;font-weight:700;letter-spacing:-.005em;line-height:1.35;
+  }
+  .ti-strengths li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--clay);flex:none}
+  .ti-goal-label{
+    display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;
+    margin-top:10px;font-size:12px;font-weight:800;color:#6C5849;letter-spacing:.01em;
+  }
+  .ti-goal-label small{font-size:10.5px;font-weight:600;color:#A5948A;letter-spacing:0}
+  .goal-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+  .goal-btn{
+    min-height:44px;padding:5px 4px;border-radius:14px;
+    border:1px solid var(--line-strong);background:#FBF4EA;color:#6C5849;
+    font-family:var(--font-display);font-weight:800;font-size:11.5px;line-height:1.25;letter-spacing:-.005em;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .18s;
+  }
+  .goal-btn:hover{background:#F7EADC;color:var(--ink)}
+  .goal-btn:active{transform:scale(.97)}
+  .goal-btn[aria-pressed="true"]{
+    background:var(--ink);color:#FDF6EC;border-color:var(--ink);
+    box-shadow:0 10px 20px -14px rgba(45,34,30,.9);
+  }
+  .ti-actions{margin-top:8px}
+  .ti-preview{
+    padding:8px 10px;border-radius:13px;
+    background:#FAF3E9;border:1px solid var(--line);
+    font-size:12px;line-height:1.5;color:#5F4D40;word-break:keep-all;
+  }
+  .ti-preview b{font-weight:800;color:var(--clay-deep);letter-spacing:.005em}
+  .ti-cta{
+    width:100%;min-height:46px;margin-top:8px;padding:10px 18px;border:0;border-radius:15px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--clay);color:#FFF7EF;font-weight:800;font-size:14.5px;letter-spacing:-.01em;
+    box-shadow:0 16px 26px -18px rgba(194,109,74,1);
+    transition:transform .18s,background .18s,box-shadow .18s;
+  }
+  .ti-cta:hover{background:#B86341}
+  .ti-cta:active{transform:translateY(1px) scale(.995)}
+  @media (min-width:720px){
+    .ti-actions{display:flex;gap:10px;align-items:stretch;margin-top:11px}
+    .ti-preview{flex:1;display:flex;align-items:center}
+    .ti-cta{width:auto;margin-top:0;padding:11px 26px;flex:none}
+  }
+  .preview-pulse .face{animation:cardGlow 1.25s ease}
+  @keyframes cardGlow{
+    0%{box-shadow:0 0 0 0 rgba(194,109,74,0),var(--shadow-card)}
+    35%{box-shadow:0 0 0 7px rgba(194,109,74,.22),var(--shadow-card)}
+    100%{box-shadow:0 0 0 0 rgba(194,109,74,0),var(--shadow-card)}
+  }
+
+  /* ---------- 1-min trial mission ---------- */
+  .mission-card{
+    margin:0 0 14px;padding:10px 13px 11px;border-radius:20px;
+    background:rgba(255,253,249,.86);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  }
+  .m-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .m-title{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--font-display);font-size:12px;font-weight:800;letter-spacing:.01em;color:var(--ink);
+  }
+  .m-title .m-clock{font-size:13px;line-height:1}
+  .m-count{font-family:var(--font-display);font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+  .m-count.is-complete{color:var(--ok)}
+  .m-bar{position:relative;height:5px;margin-top:7px;border-radius:999px;background:#EFE3D5;overflow:hidden}
+  .m-bar span{
+    position:absolute;top:0;bottom:0;left:0;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--clay),#D99070);
+    transition:width .45s cubic-bezier(.22,.8,.26,1);
+  }
+  .m-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 0;padding:0}
+  .m-step{
+    display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+    font-size:10.5px;line-height:1.3;color:#8C7A6D;font-weight:600;word-break:keep-all;
+    transition:color .22s;
+  }
+  .m-dot{
+    flex:none;width:22px;height:22px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:1.5px solid var(--line-strong);background:#FBF4EA;color:transparent;
+    font-size:12px;font-weight:900;line-height:1;
+    transition:background .22s,border-color .22s,color .22s,transform .22s;
+  }
+  .m-step.is-done{color:#48603F}
+  .m-step.is-done .m-dot{background:var(--ok);border-color:var(--ok);color:#fff;transform:scale(1.04)}
+  .m-done{
+    margin-top:11px;padding:12px 12px 11px;border-radius:16px;
+    background:linear-gradient(160deg,#EEF5EA,#F7F3E8);
+    border:1px solid #CFE0C5;
+    animation:rise .4s cubic-bezier(.2,.8,.25,1) both;
+  }
+  .m-done-title{font-size:13.5px;font-weight:900;letter-spacing:-.02em;color:#3F5638}
+  .m-done-sub{margin-top:3px;font-size:11.5px;line-height:1.55;color:#66775F;word-break:keep-all}
+  .m-note{
+    margin-top:8px;padding:9px 11px;border-radius:12px;background:rgba(255,253,249,.8);
+    border:1px dashed #C9D8BF;font-size:12px;line-height:1.55;color:#3A4A34;
+    font-weight:600;word-break:break-word;
+  }
+  .m-copy-btn{
+    width:100%;min-height:44px;margin-top:9px;padding:10px 14px;border:0;border-radius:13px;
+    background:var(--ok);color:#fff;font-weight:800;font-size:13px;letter-spacing:-.005em;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    transition:transform .18s,background .18s;
+  }
+  .m-copy-btn:hover{background:#4E6A4C}
+  .m-copy-btn:active{transform:scale(.98)}
+
+  /* ---------- trial closing card ---------- */
+  .trial-close{
+    max-width:600px;margin:32px auto 0;padding:21px 18px 20px;border-radius:24px;text-align:center;
+    background:
+      radial-gradient(260px 120px at 50% 0%, rgba(194,109,74,.14), transparent 70%),
+      var(--card);
+    border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .tc-badge{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+    background:var(--clay-soft);color:var(--clay-deep);
+    font-family:var(--font-display);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .trial-close h2{margin-top:9px;font-size:17.5px;font-weight:900;letter-spacing:-.03em}
+  .trial-close p{margin-top:6px;font-size:13px;line-height:1.65;color:var(--muted);word-break:keep-all}
+  .trial-close p b{color:var(--ink);font-weight:800}
+  .tc-platforms{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+  .tc-platforms span{
+    padding:5px 13px;border-radius:999px;border:1px solid var(--line-strong);background:#FBF4EA;
+    color:#5F4D40;font-family:var(--font-display);font-size:11.5px;font-weight:800;letter-spacing:.01em;
+  }
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   }
@@ -734,6 +903,39 @@
 
   <!-- ============ STUDENT ============ -->
   <section class="view" id="studentView" aria-label="학생 모드">
+    <!-- ===== trial intro: teacher hello + goal picker ===== -->
+    <section class="trial-intro" id="trialIntro" aria-labelledby="trialIntroTitle">
+      <div class="ti-head">
+        <div class="ti-hello">
+          <span class="ti-avatar" aria-hidden="true">J</span>
+          <div>
+            <p class="ti-kicker">Trial lesson preview</p>
+            <h2 id="trialIntroTitle">Hi, I'm Jaylin <small>제일린쌤</small></h2>
+          </div>
+        </div>
+        <button type="button" class="ti-toggle" id="trialToggle" aria-expanded="true" aria-controls="trialBody">
+          <span id="trialToggleLabel">접기</span><span class="ti-arrow" aria-hidden="true">▴</span>
+        </button>
+      </div>
+      <div class="ti-body" id="trialBody">
+        <ul class="ti-strengths" aria-label="Teacher highlights">
+          <li>5 years in accounting</li>
+          <li>3 years teaching English</li>
+          <li>100+ gatherings with international friends</li>
+        </ul>
+        <p class="ti-goal-label" id="goalLabel">What's your goal? <small>Pick one · deck + preview change</small></p>
+        <div class="goal-row" role="group" aria-labelledby="goalLabel">
+          <button type="button" class="goal-btn" data-goal="office" aria-pressed="false">Office &amp; Career</button>
+          <button type="button" class="goal-btn" data-goal="drama" aria-pressed="false">K-Drama &amp; Daily</button>
+          <button type="button" class="goal-btn" data-goal="basic" aria-pressed="false">TOPIK &amp; Grammar</button>
+        </div>
+        <div class="ti-actions">
+          <p class="ti-preview" id="trialPreview"><b>In our trial lesson, we'll</b> <span id="trialPreviewText">pick a goal above and practice Korean you can really use.</span></p>
+          <button type="button" class="ti-cta" id="tryPreviewBtn">Try 1-Min Korean Preview →</button>
+        </div>
+      </div>
+    </section>
+
     <div class="greeting">
       <strong>Welcome back<span id="greetName"></span>! 👋</strong>
       <span id="deckSummary">6 phrases today · about 5 minutes</span>
@@ -744,6 +946,35 @@
       <select class="select deck-select" id="deckSelect" aria-label="단어장 선택 · Choose your deck"></select>
       <p class="deckbar-note" id="deckNote">선생님이 배정한 단어만 보여요</p>
     </div>
+
+    <!-- ===== 1-min trial mission ===== -->
+    <section class="mission-card" id="missionCard" aria-labelledby="missionTitle">
+      <div class="m-head">
+        <span class="m-title" id="missionTitle"><span class="m-clock" aria-hidden="true">⏱</span> 1-Min Trial Mission</span>
+        <span class="m-count" id="missionCount">0 / 3</span>
+      </div>
+      <div class="m-bar" id="missionBar" role="progressbar" aria-label="1-Min Trial Mission progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="missionFill"></span></div>
+      <ol class="m-steps">
+        <li class="m-step" id="mStepListen" data-step="listen">
+          <span class="m-dot" aria-hidden="true">✓</span>
+          <span class="m-text">Listen to 1 phrase</span>
+        </li>
+        <li class="m-step" id="mStepRecord" data-step="record">
+          <span class="m-dot" aria-hidden="true">✓</span>
+          <span class="m-text">Record &amp; hear yourself</span>
+        </li>
+        <li class="m-step" id="mStepWrite" data-step="write">
+          <span class="m-dot" aria-hidden="true">✓</span>
+          <span class="m-text">Write 1 short Korean sentence</span>
+        </li>
+      </ol>
+      <div class="m-done" id="missionDone" hidden>
+        <p class="m-done-title">🎉 1-minute mission complete!</p>
+        <p class="m-done-sub">You listened, spoke, and wrote Korean in 60 seconds. Send Jaylin your note:</p>
+        <p class="m-note" id="missionNoteText"></p>
+        <button type="button" class="m-copy-btn" id="copyNoteBtn"><span aria-hidden="true">📋</span> Copy my 1-min practice note</button>
+      </div>
+    </section>
 
     <nav class="tabs" role="tablist" aria-label="학생 메뉴">
       <button type="button" class="tab" id="tabFlash" role="tab" aria-selected="true" aria-controls="flashPanel">
@@ -887,6 +1118,17 @@
         </div>
       </div>
     </div>
+
+    <!-- ===== trial lesson closing card ===== -->
+    <section class="trial-close" id="trialClose" aria-labelledby="trialCloseTitle">
+      <span class="tc-badge">Trial lesson with Jaylin</span>
+      <h2 id="trialCloseTitle">Enjoyed the 1-min preview?</h2>
+      <p>Book a trial lesson with <b>Jaylin</b> on <b>Preply</b> or <b>AmazingTalker</b> — we'll customize your own deck!</p>
+      <div class="tc-platforms" aria-label="Lesson platforms">
+        <span>Preply</span>
+        <span>AmazingTalker</span>
+      </div>
+    </section>
   </section>
 
   <!-- ============ TEACHER ============ -->
@@ -1220,7 +1462,8 @@
     cards: "jeilin_cards_v2",
     api: "jeilin_api_url_v1",
     deck: "jeilin_deck_v1",
-    seen: "jeilin_seen_feedback_v1"
+    seen: "jeilin_seen_feedback_v1",
+    mission: "jeilin_trial_mission_v1"
   };
   var TEACHER_PIN = "1234";
 
@@ -1235,7 +1478,9 @@
     deck: "all",
     student: "",
     submissions: [],
-    learned: []
+    learned: [],
+    goal: "",
+    mission: { listen: false, record: false, write: false }
   };
 
   /* ---------------- helpers ---------------- */
@@ -1472,7 +1717,7 @@
     state.deck = select.value;
   }
 
-  function setDeck(value) {
+  function setDeck(value, opts) {
     state.deck = value || "all";
     if (state.deck.indexOf("student:") === 0) {
       state.student = state.deck.slice(8);
@@ -1487,7 +1732,143 @@
     renderCard();
     renderStudentSubs();
     renderSyncState();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!(opts && opts.keepScroll)) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------------- trial preview: goals & 1-min mission ---------------- */
+  var GOALS = {
+    office: {
+      label: "Office & Career",
+      deck: "office",
+      preview: "practice polite emails, meetings, and real office phrases."
+    },
+    drama: {
+      label: "K-Drama & Daily",
+      deck: "drama",
+      preview: "learn K-drama expressions and use them in real conversations."
+    },
+    basic: {
+      label: "TOPIK & Grammar",
+      deck: "basic",
+      preview: "build the grammar and polite endings for TOPIK, step by step."
+    }
+  };
+  var DEFAULT_PREVIEW = "pick a goal above and practice Korean you can really use.";
+  var MISSION_STEPS = ["listen", "record", "write"];
+
+  function goalForDeck(deck) {
+    return GOALS[deck] ? deck : "";
+  }
+
+  function practiceNote() {
+    var theme = GOALS[state.goal] ? GOALS[state.goal].label : "Office/K-Drama";
+    return "Hi Jaylin! I tried your Korean app (" + theme + ") and practiced 1 phrase + wrote a sentence!";
+  }
+
+  function renderGoal() {
+    var buttons = document.querySelectorAll(".goal-btn");
+    for (var i = 0; i < buttons.length; i++) {
+      var isOn = buttons[i].getAttribute("data-goal") === state.goal;
+      buttons[i].setAttribute("aria-pressed", isOn ? "true" : "false");
+    }
+    var def = GOALS[state.goal];
+    if ($("trialPreviewText")) $("trialPreviewText").textContent = def ? def.preview : DEFAULT_PREVIEW;
+    if ($("missionNoteText")) $("missionNoteText").textContent = practiceNote();
+  }
+
+  function setGoal(goal) {
+    if (!GOALS[goal]) return;
+    state.goal = goal;
+    setDeck(GOALS[goal].deck, { keepScroll: true });
+    renderGoal();
+  }
+
+  function missionCount() {
+    var n = 0;
+    for (var i = 0; i < MISSION_STEPS.length; i++) {
+      if (state.mission[MISSION_STEPS[i]]) n++;
+    }
+    return n;
+  }
+
+  function renderMission() {
+    var count = missionCount();
+    for (var i = 0; i < MISSION_STEPS.length; i++) {
+      var key = MISSION_STEPS[i];
+      var el = $("mStep" + key.charAt(0).toUpperCase() + key.slice(1));
+      if (el) el.classList.toggle("is-done", !!state.mission[key]);
+    }
+    if ($("missionCount")) {
+      $("missionCount").textContent = count + " / " + MISSION_STEPS.length;
+      $("missionCount").classList.toggle("is-complete", count === MISSION_STEPS.length);
+    }
+    if ($("missionFill")) $("missionFill").style.width = Math.round((count / MISSION_STEPS.length) * 100) + "%";
+    if ($("missionBar")) $("missionBar").setAttribute("aria-valuenow", String(count));
+    if ($("missionDone")) $("missionDone").hidden = count < MISSION_STEPS.length;
+    if ($("missionNoteText")) $("missionNoteText").textContent = practiceNote();
+  }
+
+  function markMission(key) {
+    if (!key || MISSION_STEPS.indexOf(key) === -1 || state.mission[key]) return;
+    var before = missionCount();
+    state.mission[key] = true;
+    storeSet(STORE_KEYS.mission, state.mission);
+    renderMission();
+    if (before < MISSION_STEPS.length && missionCount() === MISSION_STEPS.length) {
+      toast("🎉 1-min mission complete! Copy your note for Jaylin.");
+    }
+  }
+
+  function resetMission() {
+    state.mission = { listen: false, record: false, write: false };
+    storeSet(STORE_KEYS.mission, state.mission);
+    renderMission();
+  }
+
+  function startPreview() {
+    switchTab("flash");
+    if (GOALS[state.goal]) setDeck(GOALS[state.goal].deck, { keepScroll: true });
+    state.index = 0;
+    renderCard();
+    var target = $("missionCard") || $("flashStage");
+    if (target) {
+      var top = target.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 14;
+      window.scrollTo({ top: top, behavior: "smooth" });
+    }
+    var cardEl = $("flashCard");
+    if (cardEl) {
+      cardEl.classList.remove("preview-pulse");
+      void cardEl.offsetWidth;
+      cardEl.classList.add("preview-pulse");
+      window.setTimeout(function () { cardEl.classList.remove("preview-pulse"); }, 1300);
+    }
+  }
+
+  function copyPlain(text, okMessage, failMessage) {
+    var done = function () { toast(okMessage); };
+    var legacy = function () {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else toast(failMessage);
+      } catch (err) {
+        toast(failMessage);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done)["catch"](legacy);
+      return;
+    }
+    legacy();
   }
 
   /* ---------------- Google Sheets bridge (Apps Script web app) ---------------- */
@@ -2173,6 +2554,17 @@
     var learned = storeGet(STORE_KEYS.learned, []);
     state.learned = Array.isArray(learned) ? learned : [];
 
+    var savedMission = storeGet(STORE_KEYS.mission, null);
+    if (savedMission && typeof savedMission === "object") {
+      state.mission = {
+        listen: savedMission.listen === true,
+        record: savedMission.record === true,
+        write: savedMission.write === true
+      };
+    } else {
+      state.mission = { listen: false, record: false, write: false };
+    }
+
     var savedName = storeGet(STORE_KEYS.name, "");
     if (typeof savedName === "string" && savedName) {
       $("studentName").value = savedName;
@@ -2589,6 +2981,7 @@
     tickRecTimer();
     rec.timer = window.setInterval(tickRecTimer, 250);
     voiceNote("Recording… tap Stop when you're done (up to 15 seconds).");
+    markMission("record");
   }
 
   function stopRecording() {
@@ -2888,6 +3281,7 @@
     saveSubmissions();
     storeSet(STORE_KEYS.name, name);
     setGreetingName(name);
+    markMission("write");
 
     $("writingText").value = "";
     updateCharCount();
@@ -3171,6 +3565,7 @@
         saveSubmissions();
         state.learned = [];
         saveLearned();
+        resetMission();
         renderAll();
         toast("Demo data reset · 초기화 완료");
       }
@@ -3303,6 +3698,8 @@
     renderSyncState();
     updatePrompt();
     updateCharCount();
+    renderGoal();
+    renderMission();
   }
 
   /* ---------------- wire up ---------------- */
@@ -3339,6 +3736,7 @@
         if (type === "pointerdown") return;
         var cardNow = currentCard();
         speak(cardNow.ko, cardNow.audioUrl);
+        markMission("listen");
       });
     });
     speakBtn.addEventListener("keydown", function (event) { event.stopPropagation(); });
@@ -3467,7 +3865,31 @@
 
     /* ---- student deck picker ---- */
     if ($("deckSelect")) {
-      $("deckSelect").addEventListener("change", function () { setDeck(this.value); });
+      $("deckSelect").addEventListener("change", function () {
+        setDeck(this.value);
+        state.goal = goalForDeck(state.deck);
+        renderGoal();
+      });
+    }
+    /* ---- trial intro & 1-min mission ---- */
+    if ($("trialToggle")) {
+      $("trialToggle").addEventListener("click", function () {
+        var collapsed = $("trialIntro").classList.toggle("is-collapsed");
+        this.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        if ($("trialToggleLabel")) $("trialToggleLabel").textContent = collapsed ? "펼치기" : "접기";
+      });
+    }
+    var goalBtns = document.querySelectorAll(".goal-btn");
+    for (var g = 0; g < goalBtns.length; g++) {
+      (function (btn) {
+        btn.addEventListener("click", function () { setGoal(btn.getAttribute("data-goal")); });
+      })(goalBtns[g]);
+    }
+    if ($("tryPreviewBtn")) $("tryPreviewBtn").addEventListener("click", startPreview);
+    if ($("copyNoteBtn")) {
+      $("copyNoteBtn").addEventListener("click", function () {
+        copyPlain(practiceNote(), "Copied! Paste it in your Preply or AmazingTalker chat ✓", "Couldn't copy automatically — select the note text and copy it.");
+      });
     }
     if ($("studentName")) {
       $("studentName").addEventListener("input", function () {
@@ -3606,6 +4028,7 @@
     } else {
       setGreetingName("");
     }
+    state.goal = goalForDeck(state.deck);
 
     bindEvents();
     buildDeckOptions();
